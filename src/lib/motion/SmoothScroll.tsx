@@ -2,12 +2,12 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger, MQ } from "./gsap";
+import { gsap, ScrollTrigger, motionAllowed } from "./gsap";
 
 /** Lenis só no site institucional e só sem "reduzir movimento". */
 export function SmoothScroll() {
   useEffect(() => {
-    if (!window.matchMedia(MQ.motion).matches) return;
+    if (!motionAllowed()) return;
     const lenis = new Lenis({ duration: 1.1, anchors: { offset: -80 } });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

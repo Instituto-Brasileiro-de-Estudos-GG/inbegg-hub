@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motionAllowed } from "@/lib/motion/gsap";
 
 // Logo do InBEGG (Figma CMP · Logo 21:25193). "InBE" segue a cor do texto;
 // os dois "G" usam pares da paleta BRICS e trocam de par no hover.
@@ -35,7 +36,7 @@ export function Logo({ className, title = "InBEGG" }: Props) {
       role="img"
       aria-label={title}
       onMouseEnter={() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!motionAllowed()) return;
         setI((v) => (v + 1) % PAIRS.length);
       }}
     >

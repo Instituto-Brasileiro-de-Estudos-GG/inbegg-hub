@@ -5,6 +5,7 @@ import { useRef, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import { Clock } from "./Clock";
 import { nav } from "@/content/home";
 import { gsap, ScrollTrigger, useGSAP, MQ } from "@/lib/motion/gsap";
@@ -82,6 +83,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <Clock />
+        <MotionToggle />
         <ThemeToggle />
         <Link href="/hub/observatorio" className="btn btn--primary site-header__hub">
           Hub multipolar <span className="btn__arrow" aria-hidden="true">↗</span>
