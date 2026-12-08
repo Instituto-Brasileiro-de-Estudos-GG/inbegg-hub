@@ -1,0 +1,37 @@
+{
+  "name": "inbegg-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site institucional, Hub Multipolar e back-office do Instituto Brasileiro de Estudos em Games (InBEGG).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:a11y": "node scripts/a11y-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@gsap/react": "^2.1.2",
+    "geist": "^1.9.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "next": "15.5.29",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "playwright": "^1.65.2",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
