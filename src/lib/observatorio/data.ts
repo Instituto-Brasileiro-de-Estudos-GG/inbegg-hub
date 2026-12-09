@@ -102,19 +102,52 @@ export const groups: { id: Group; label: string }[] = [
   { id: "norte", label: "Norte Global" },
 ];
 
-// Comparação de mercados: protótipo do Figma, marcado como ilustrativo (índice 0–100, sem unidade monetária).
+/** Países do recorte (SPEC §1: BRICS+; a Rússia entra só como objeto de pesquisa, fora do painel). */
+export type Country = { iso2: string; name: string; tone: string; groups: Group[] };
+export const countries: Country[] = [
+  { iso2: "BR", name: "Brasil", tone: "Green", groups: ["brics", "sul"] },
+  { iso2: "CN", name: "China", tone: "Red", groups: ["brics", "sul"] },
+  { iso2: "IN", name: "Índia", tone: "Saffron", groups: ["brics", "sul"] },
+  { iso2: "ID", name: "Indonésia", tone: "Green", groups: ["brics", "sul"] },
+  { iso2: "ZA", name: "África do Sul", tone: "Yellow", groups: ["brics", "sul"] },
+  { iso2: "AE", name: "Emirados Árabes Unidos", tone: "Saffron", groups: ["brics", "sul"] },
+  { iso2: "US", name: "Estados Unidos", tone: "Ink", groups: ["norte"] },
+];
+
+export const years = [2024, 2025, 2026] as const;
+export type Year = (typeof years)[number];
+/** Ano dos indicadores publicados (KPIs). Outros anos mostram o estado sem dado. */
+export const kpiYear: Year = 2026;
+
+/**
+ * Indicadores da comparação. TODOS ilustrativos (protótipo do Figma: "valores ilustrativos"):
+ * índice 0–100 sem unidade monetária, até a carga real do pipeline (SPEC §7).
+ */
+export type IndicatorId = "receita" | "jogadores" | "estudios" | "mobile";
+export const indicators: { id: IndicatorId; label: string; short: string }[] = [
+  { id: "receita", label: "Receita de games", short: "Receita" },
+  { id: "jogadores", label: "Jogadores", short: "Jogadores" },
+  { id: "estudios", label: "Estúdios ativos", short: "Estúdios" },
+  { id: "mobile", label: "Participação do mobile", short: "Mobile" },
+];
+
+// índice ilustrativo por indicador → país → [2024, 2025, 2026]
+const I: Record<IndicatorId, Record<string, [number, number, number]>> = {
+  receita: { CN: [94, 96, 97], US: [95, 93, 92], IN: [19, 23, 27], BR: [17, 19, 21], ID: [12, 15, 17], ZA: [5, 6, 6], AE: [7, 8, 9] },
+  jogadores: { CN: [92, 93, 93], US: [48, 48, 47], IN: [78, 84, 88], BR: [41, 42, 43], ID: [44, 47, 50], ZA: [12, 13, 13], AE: [4, 4, 5] },
+  estudios: { CN: [88, 90, 91], US: [96, 95, 95], IN: [34, 38, 42], BR: [22, 26, 30], ID: [14, 16, 19], ZA: [6, 7, 7], AE: [5, 6, 8] },
+  mobile: { CN: [70, 72, 73], US: [45, 46, 47], IN: [88, 89, 90], BR: [62, 63, 64], ID: [84, 85, 86], ZA: [58, 60, 61], AE: [55, 57, 58] },
+};
+export function indicatorValue(ind: IndicatorId, iso2: string, year: Year): number | null {
+  const row = I[ind][iso2];
+  if (!row) return null;
+  return row[years.indexOf(year)] ?? null;
+}
+
 export const marketComparison = {
-  title: "Comparação de mercados · receita 2025",
+  title: "Comparação de mercados",
   illustrative: true,
   unit: "índice ilustrativo (0–100)",
-  rows: [
-    { iso2: "CN", name: "China", value: 96, tone: "Red", groups: ["brics", "sul"] as Group[] },
-    { iso2: "US", name: "Estados Unidos", value: 93, tone: "Ink", groups: ["norte"] as Group[] },
-    { iso2: "IN", name: "Índia", value: 23, tone: "Saffron", groups: ["brics", "sul"] as Group[] },
-    { iso2: "BR", name: "Brasil", value: 19, tone: "Green", groups: ["brics", "sul"] as Group[] },
-    { iso2: "ID", name: "Indonésia", value: 15, tone: "Green", groups: ["brics", "sul"] as Group[] },
-    { iso2: "ZA", name: "África do Sul", value: 6, tone: "Yellow", groups: ["brics", "sul"] as Group[] },
-  ],
 };
 
 export type RadarStatus = "em_vigor" | "exigida" | "monitorar" | "em_estudo";
@@ -124,17 +157,17 @@ export const radarStatusLabel: Record<RadarStatus, string> = {
   monitorar: "Monitorar",
   em_estudo: "Em estudo",
 };
-export const radar: { iso2: string; title: string; summary: string; status: RadarStatus }[] = [
-  { iso2: "BR", title: "ECA Digital", summary: "Loot boxes vedadas para crianças e adolescentes", status: "em_vigor" },
-  { iso2: "BR", title: "Marco Legal dos Games", summary: "Lei 14.852/2024 · acesso a fomento", status: "em_vigor" },
-  { iso2: "CN", title: "Licença de publicação", summary: "Aprovação prévia para lançar jogos", status: "exigida" },
-  { iso2: "IN", title: "Bloqueio de aplicativos", summary: "Apps chineses barrados desde 2020", status: "monitorar" },
-  { iso2: "ZA", title: "Classificação etária", summary: "Regras em mapeamento pelo InBEGG", status: "em_estudo" },
+export const radar: { id: string; iso2: string; title: string; summary: string; status: RadarStatus }[] = [
+  { id: "eca-digital", iso2: "BR", title: "ECA Digital", summary: "Loot boxes vedadas para crianças e adolescentes", status: "em_vigor" },
+  { id: "marco-legal", iso2: "BR", title: "Marco Legal dos Games", summary: "Lei 14.852/2024 · acesso a fomento", status: "em_vigor" },
+  { id: "cn-licenca", iso2: "CN", title: "Licença de publicação", summary: "Aprovação prévia para lançar jogos", status: "exigida" },
+  { id: "in-bloqueio", iso2: "IN", title: "Bloqueio de aplicativos", summary: "Apps chineses barrados desde 2020", status: "monitorar" },
+  { id: "za-classificacao", iso2: "ZA", title: "Classificação etária", summary: "Regras em mapeamento pelo InBEGG", status: "em_estudo" },
 ];
 
 export const library = [
-  { title: "Plataformização da produção cultural", authors: "Nieborg & Poell" },
-  { title: "Soberania digital: noções e usos", authors: "Couture & Toupin" },
+  { id: "nieborg-poell", title: "Plataformização da produção cultural", authors: "Nieborg & Poell" },
+  { id: "couture-toupin", title: "Soberania digital: noções e usos", authors: "Couture & Toupin" },
 ];
 
 // Ágora: não há salas reais antes do Supabase; o card do Figma entra como ilustrativo.

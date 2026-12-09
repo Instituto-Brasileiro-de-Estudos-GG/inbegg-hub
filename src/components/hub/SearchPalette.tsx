@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { hubModules } from "@/content/hub";
-import { corridors, radar, radarStatusLabel, library } from "@/lib/observatorio/data";
+import { corridors, radar, radarStatusLabel } from "@/lib/observatorio/data";
+import { libraryDocs, docTypeLabel } from "@/lib/hub/library";
+import { allEvents } from "@/lib/hub/events";
 
 type Item = { id: string; group: string; title: string; meta: string; tag: string; href: string; tone?: string };
 
@@ -12,8 +14,9 @@ type Item = { id: string; group: string; title: string; meta: string; tag: strin
 const INDEX: Item[] = [
   ...hubModules.map((m) => ({ id: `m-${m.slug}`, group: "Módulos", title: m.label, meta: "Hub multipolar", tag: "Módulo", href: `/hub/${m.slug}`, tone: m.tone })),
   ...corridors.map((c) => ({ id: `c-${c.code}`, group: "Observatório", title: `${c.country} · ${c.code}`, meta: c.note, tag: "Corredor", href: `/hub/observatorio?modal=tabela`, tone: c.tone })),
-  ...radar.map((r, i) => ({ id: `r-${i}`, group: "Radar regulatório", title: `${r.iso2} · ${r.title}`, meta: `${r.summary} · ${radarStatusLabel[r.status]}`, tag: "Radar", href: "/hub/radar" })),
-  ...library.map((b, i) => ({ id: `b-${i}`, group: "Biblioteca", title: b.title, meta: b.authors, tag: "Doc", href: "/hub/biblioteca" })),
+  ...radar.map((r) => ({ id: `r-${r.id}`, group: "Radar regulatório", title: `${r.iso2} · ${r.title}`, meta: `${r.summary} · ${radarStatusLabel[r.status]}`, tag: "Radar", href: `/hub/radar?modal=norma&id=${r.id}` })),
+  ...libraryDocs.map((d) => ({ id: `b-${d.id}`, group: "Biblioteca", title: d.title, meta: `${d.authorsShort} · ${d.year} · ${docTypeLabel[d.type]}`, tag: "Doc", href: `/hub/biblioteca?modal=documento&id=${d.id}` })),
+  ...allEvents.map((e) => ({ id: `e-${e.id}`, group: "Simpósios", title: e.title, meta: `${e.year} · ${e.where}`, tag: "Evento", href: "/hub/simposios" })),
 ];
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();

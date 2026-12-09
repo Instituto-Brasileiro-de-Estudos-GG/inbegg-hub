@@ -6,12 +6,16 @@ import { useEffect } from "react";
 import { hubModules } from "@/content/hub";
 import { Clock } from "@/components/site/Clock";
 import { useDialogUrl } from "@/components/ui/Dialog";
+import { useSession } from "@/lib/demo/session";
+import { AccountMenu } from "./AccountMenu";
 
 /** Topbar do Hub (Figma 18:7733): trilha, busca global (Ctrl/⌘+K), relógio e conta. */
 export function HubTopbar() {
   const pathname = usePathname();
   const { open, current } = useDialogUrl();
+  const { isMember, ready } = useSession();
   const mod = hubModules.find((m) => pathname.startsWith(`/hub/${m.slug}`));
+  const extra = pathname.startsWith("/hub/conta") ? "Minha conta" : pathname.startsWith("/hub/privacidade") ? "Privacidade" : pathname.startsWith("/admin") ? "Admin" : null;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -32,6 +36,7 @@ export function HubTopbar() {
             <Link href="/hub/observatorio">/Hub</Link>
           </li>
           {mod && <li aria-current="page">{mod.label}</li>}
+          {extra && <li aria-current="page">{extra}</li>}
           {mod?.slug === "observatorio" && <li aria-hidden="true">Visão geral</li>}
         </ol>
       </nav>
@@ -45,9 +50,13 @@ export function HubTopbar() {
       <div className="hub-top__clock">
         <Clock />
       </div>
-      <Link href="/entrar" className="btn btn--primary hub-top__login">
-        Entrar <span className="btn__arrow" aria-hidden="true">↗</span>
-      </Link>
+      {ready && isMember ? (
+        <AccountMenu />
+      ) : (
+        <button type="button" className="btn btn--primary hub-top__login" onClick={() => open("entrar")} aria-haspopup="dialog">
+          Entrar <span className="btn__arrow" aria-hidden="true">↗</span>
+        </button>
+      )}
     </header>
   );
 }

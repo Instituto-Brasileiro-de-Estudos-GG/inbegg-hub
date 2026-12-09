@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { corridors, origin } from "@/lib/observatorio/data";
 import { gsap, useGSAP, MQ } from "@/lib/motion/gsap";
+import { useObsFilters } from "./useFilters";
 
 const W = 650;
 const H = 380;
@@ -16,6 +17,8 @@ const H = 380;
 export function CorridorMap() {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
+  const { visibleIso } = useObsFilters();
+  const inCut = (iso2: string) => visibleIso.has(iso2);
 
   useGSAP(
     () => {
@@ -27,6 +30,7 @@ export function CorridorMap() {
           stagger: 0.08,
           ease: "power3.out",
           delay: 0.15,
+          clearProps: "opacity",
         });
         gsap.from(".cmap__node", {
           scale: 0,
@@ -35,6 +39,7 @@ export function CorridorMap() {
           stagger: 0.06,
           ease: "back.out(2)",
           delay: 0.3,
+          clearProps: "transform",
         });
       });
       return () => mm.revert();
@@ -92,6 +97,7 @@ export function CorridorMap() {
               key={c.code}
               className="cmap__route"
               data-active={active === c.code}
+            data-out={!inCut(c.iso2)}
               x1={origin.x}
               y1={origin.y}
               x2={c.x}

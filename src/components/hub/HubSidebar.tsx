@@ -7,6 +7,24 @@ import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import { hubModules } from "@/content/hub";
+import { roleLabel, useSession, type Role } from "@/lib/demo/session";
+
+/** Seletor do modo demonstração: troca o papel simulado (não é login). */
+function DemoRole() {
+  const { role, setRole } = useSession();
+  return (
+    <label className="demo-role">
+      <span className="mono demo-role__label">Demonstração · ver como</span>
+      <select className="mono demo-role__select" value={role} onChange={(e) => setRole(e.target.value as Role)}>
+        {(Object.keys(roleLabel) as Role[]).map((r) => (
+          <option key={r} value={r}>
+            {roleLabel[r]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 /**
  * Sidebar do Hub (Figma 18:7685). H01: item desliza 4 px no hover e o ativo ganha marcador amarelo.
@@ -97,6 +115,7 @@ export function HubSidebar() {
           ))}
         </nav>
         <div className="hub-side__foot">
+          <DemoRole />
           <div className="hub-side__toggles">
             <ThemeToggle />
             <MotionToggle />

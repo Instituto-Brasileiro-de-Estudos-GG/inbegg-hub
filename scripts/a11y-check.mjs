@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-const PAGES = ["/", "/instituto", "/contato", "/hub/observatorio", "/hub/observatorio?modal=tabela", "/hub/observatorio?modal=busca", "/hub/conexoes"];
+const PAGES = ["/", "/instituto", "/contato", "/hub/observatorio", "/hub/observatorio?modal=tabela", "/hub/observatorio?modal=busca", "/hub/observatorio?modal=entrar", "/hub/biblioteca", "/hub/biblioteca?modal=documento&id=nieborg-poell", "/hub/biblioteca?modal=sugerir", "/hub/radar", "/hub/radar?modal=norma&id=eca-digital", "/hub/radar?modal=alertas", "/hub/simposios", "/hub/simposios?modal=inscricao&id=forum-1", "/hub/simposios?modal=gravacao", "/hub/conexoes", "/hub/conexoes?modal=perfil&id=mandacaru", "/hub/conexoes?modal=conectar&id=savana", "/hub/conexoes?modal=reuniao&id=savana", "/hub/conexoes?modal=responder&id=m2", "/hub/conexoes?modal=remover&id=kopi", "/hub/conexoes?modal=denunciar", "/hub/agora", "/hub/agora?modal=sala", "/hub/agora?modal=debate&id=ip-vs-pagamentos", "/hub/agora?modal=novo-debate", "/hub/calculadora", "/hub/calculadora?modal=cooperativa", "/hub/conta", "/hub/privacidade", "/hub/observatorio?modal=verificacao", "/hub/observatorio?modal=sessao-expirada", "/admin"];
 const THEMES = ["light", "dark"];
 
 const browser = await chromium.launch(

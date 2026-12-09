@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { hubModules } from "@/content/hub";
 
 // Módulos ainda não construídos (ordem do SPEC §12). Mostram o estado vazio em vez de um 404.
-const PENDING = hubModules.filter((m) => m.slug !== "observatorio");
+const BUILT = ["observatorio", "biblioteca", "radar", "simposios", "conexoes", "agora", "calculadora"];
+const PENDING = hubModules.filter((m) => !BUILT.includes(m.slug));
 
 export function generateStaticParams() {
   return PENDING.map((m) => ({ modulo: m.slug }));

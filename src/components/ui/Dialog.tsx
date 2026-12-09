@@ -1,8 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { gsap, motionAllowed } from "@/lib/motion/gsap";
+
+const DialogCloseCtx = createContext<() => void>(() => {});
+/** Fecha o popup atual (para botões Cancelar dentro do conteúdo). */
+export function useDialogClose() {
+  return useContext(DialogCloseCtx);
+}
 
 export type DialogVariant = "modal" | "drawer" | "palette" | "sheet";
 
@@ -14,6 +20,10 @@ type Props = {
   labelledBy: string;
   describedBy?: string;
   className?: string;
+  /** alertdialog (P21, P22): o foco inicial vai para o botão seguro */
+  alert?: boolean;
+  /** seletor do elemento que recebe o foco inicial */
+  initialFocus?: string;
   children: React.ReactNode;
 };
 
@@ -40,7 +50,7 @@ export function useDialogUrl() {
  * Usa o <dialog> nativo com showModal(): o fundo fica inert e o foco preso.
  * Esc fecha; o foco volta ao gatilho. Abaixo de 640px qualquer variante vira bottom sheet (CSS).
  */
-export function Dialog({ name, variant = "modal", labelledBy, describedBy, className = "", children }: Props) {
+export function Dialog({ name, variant = "modal", labelledBy, describedBy, className = "", alert = false, initialFocus, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const router = useRouter();
@@ -70,6 +80,7 @@ export function Dialog({ name, variant = "modal", labelledBy, describedBy, class
       d.showModal();
       // foco inicial: campo marcado com data-autofocus; senão, o título do popup
       const first =
+        (initialFocus ? d.querySelector<HTMLElement>(initialFocus) : null) ??
         d.querySelector<HTMLElement>("[data-autofocus]") ??
         d.querySelector<HTMLElement>(`#${CSS.escape(labelledBy)}`);
       if (first) {
@@ -89,12 +100,13 @@ export function Dialog({ name, variant = "modal", labelledBy, describedBy, class
       if (t && document.contains(t)) t.focus();
       else document.querySelector<HTMLElement>("main h1")?.focus();
     }
-  }, [isOpen, variant, labelledBy]);
+  }, [isOpen, variant, labelledBy, initialFocus]);
 
   return (
     <dialog
       ref={ref}
       className={`dialog dialog--${variant} ${className}`}
+      role={alert ? "alertdialog" : undefined}
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       onCancel={(e) => {
@@ -112,7 +124,7 @@ export function Dialog({ name, variant = "modal", labelledBy, describedBy, class
             <path d="M3 3l10 10M13 3 3 13" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
-        {isOpen ? children : null}
+        {isOpen ? <DialogCloseCtx.Provider value={close}>{children}</DialogCloseCtx.Provider> : null}
       </div>
     </dialog>
   );

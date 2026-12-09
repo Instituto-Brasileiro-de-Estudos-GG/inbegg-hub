@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
-import { corridors, marketComparison, sources } from "@/lib/observatorio/data";
+import { corridors, indicators, indicatorValue, marketComparison, sources } from "@/lib/observatorio/data";
+import { useObsFilters } from "./useFilters";
 import { IllustrativeBadge } from "./Badge";
 
 const csvEscape = (v: string) => (/[",;\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
@@ -18,11 +19,14 @@ export function TableDialog() {
 
 function TableBody() {
   const [copied, setCopied] = useState("");
+  const f = useObsFilters();
+  const ind = indicators.find((i) => i.id === f.ind)!;
   const header = ["Corredor", "País", "Jogadores (mi)", "Receita (US$ bi)", "Fonte", "Atualizado"];
-  const rows = corridors.map((c) => [c.corridor, c.country, "—", "—", sources[c.source].name, "—"]);
+  const rows = corridors.filter((c) => f.visibleIso.has(c.iso2)).map((c) => [c.corridor, c.country, "—", "—", sources[c.source].name, "—"]);
 
   const download = () => {
-    const csv = [header, ...rows].map((r) => r.map(csvEscape).join(";")).join("\n");
+    const comp = [[], ["País", `${ind.label} ${f.ano} (índice ilustrativo 0–100)`], ...f.visible.map((c) => [c.name, String(indicatorValue(f.ind, c.iso2, f.ano) ?? "—")])];
+    const csv = [header, ...rows, ...comp].map((r) => r.map(csvEscape).join(";")).join("\n");
     const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -85,7 +89,7 @@ function TableBody() {
       <p className="ptable__note">Células “—” mostram o estado sem dado publicado. Nunca preencher com estimativa sem fonte.</p>
 
       <h3 className="mono ptable__h3">
-        {marketComparison.title} <IllustrativeBadge />
+        {marketComparison.title} · {ind.label} · {f.ano} <IllustrativeBadge />
       </h3>
       <div className="ptable__scroll" tabIndex={0} role="region" aria-label="Tabela da comparação de mercados">
         <table className="dtable">
@@ -93,14 +97,14 @@ function TableBody() {
           <thead>
             <tr>
               <th scope="col" className="mono">País</th>
-              <th scope="col" className="mono">Índice ilustrativo (0–100)</th>
+              <th scope="col" className="mono">{ind.label}: índice ilustrativo (0–100)</th>
             </tr>
           </thead>
           <tbody>
-            {marketComparison.rows.map((r) => (
-              <tr key={r.iso2}>
-                <th scope="row">{r.name}</th>
-                <td className="mono">{r.value}</td>
+            {f.visible.map((c) => (
+              <tr key={c.iso2}>
+                <th scope="row">{c.name}</th>
+                <td className="mono">{indicatorValue(f.ind, c.iso2, f.ano) ?? "—"}</td>
               </tr>
             ))}
           </tbody>
