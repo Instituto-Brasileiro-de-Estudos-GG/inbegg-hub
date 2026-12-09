@@ -16,6 +16,9 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
+  // Páginas com subnav fixo (Instituto, I02) mantêm o header visível: o subnav fica preso logo abaixo dele.
+  const keepVisible = useRef(false);
+  keepVisible.current = pathname === "/instituto";
 
   useGSAP(
     () => {
@@ -28,7 +31,7 @@ export function SiteHeader() {
           end: "max",
           onUpdate: (self) => {
             el.dataset.scrolled = String(self.scroll() > 80);
-            if (el.contains(document.activeElement)) return show(0); // nunca esconder com foco dentro
+            if (keepVisible.current || el.contains(document.activeElement)) return show(0); // nunca esconder com foco dentro
             show(self.direction === 1 && self.scroll() > 240 ? -100 : 0);
           },
         });

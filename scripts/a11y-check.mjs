@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-const PAGES = ["/"];
+const PAGES = ["/", "/instituto", "/contato"];
 const THEMES = ["light", "dark"];
 
 const browser = await chromium.launch(

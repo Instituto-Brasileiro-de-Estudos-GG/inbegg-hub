@@ -1,0 +1,159 @@
+/* Página Contato (Figma 21:30533 · enviado 21:31368). Medidas da tela de 1440. */
+
+/* ================= HERO (C01) ================= */
+.chero { position: relative; overflow: hidden; }
+.chero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  gap: 48px;
+  align-items: center;
+  padding-block: 40px 80px;
+  min-height: 480px;
+}
+.chero__grid > :first-child { align-self: start; }
+.chero__index { margin-top: 44px; }
+.chero__title { margin-top: 4px; font-size: clamp(72px, 12.8vw, 184px); }
+.chero__lead { margin-top: 40px; max-width: 560px; font-size: 20px; line-height: 1.5; }
+
+/* Terminal: sempre escuro, cores próprias (tokens --term-*) */
+.term { background: var(--term-bg); color: var(--term-text); border: 1px solid var(--term-line); font-family: var(--font-mono); }
+.term__bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-bottom: 1px solid var(--term-muted); }
+.term__dot { width: 10px; height: 10px; }
+.term__dot--r { background: var(--term-red); }
+.term__dot--y { background: var(--term-accent); }
+.term__dot--g { background: var(--term-green); }
+.term__title { margin-left: 22px; font-size: 11px; }
+.term__body { padding: 26px 24px 30px; display: grid; gap: 18px; font-size: 14px; font-weight: 500; white-space: pre; overflow-x: auto; }
+.term__line { line-height: 1.4; }
+.term__hl { color: var(--term-accent); }
+.term__cursor { animation: term-blink 1s steps(1) infinite; }
+@keyframes term-blink { 50% { opacity: 0; } }
+
+/* ================= FORMULÁRIO (C02) ================= */
+.csec { padding-block: 96px; scroll-margin-top: var(--sticky-offset); }
+.cform-sec { padding-top: 96px; }
+.cform-sec__grid { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 452px); justify-content: space-between; gap: 64px; }
+.cform-wrap { margin-top: 28px; }
+.cform { display: grid; gap: 28px; }
+.cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field__label { font-size: 12px; padding: 0; }
+.field__input {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  font: 400 16px/1.5 var(--font-sans);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-input);
+  border-radius: 0;
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+.field__input::placeholder { color: var(--text-muted); }
+.field__input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--line-strong); border-color: var(--line-strong); }
+.field__input:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.field__input[aria-invalid="true"] { border-color: var(--down); box-shadow: inset 0 0 0 1px var(--down); }
+.field__textarea { min-height: 200px; resize: vertical; }
+.field__meta { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.field__count { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--text-muted); padding-right: 14px; }
+.field__error { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--down); }
+.field__error-icon { flex: none; margin-top: 2px; }
+
+/* Assunto: rádios com cara de chip; o input continua nativo (teclado e leitor de tela) */
+.chips__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 14px;
+  font-size: 11px; letter-spacing: 0.08em;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.chip__input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip__box { width: 8px; height: 8px; background: var(--line); }
+.chip:hover { background: var(--surface-2); }
+.chip:has(.chip__input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip:has(.chip__input:checked) .chip__box { background: var(--highlight); }
+.chip:has(.chip__input:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.cform__privacy { max-width: 560px; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+.cform__privacy a { color: var(--text); text-underline-offset: 3px; }
+.cform__foot { display: flex; align-items: center; gap: 56px; }
+.cform__submit { position: relative; overflow: hidden; }
+.cform__submit:disabled { cursor: progress; }
+.cform__progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--highlight); transform-origin: left; animation: cform-progress 1.2s var(--ease-out) infinite; }
+@keyframes cform-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cform__req { font-size: 11px; font-weight: 400; text-transform: none; color: var(--text-muted); }
+.cform__msg { font-size: 14px; color: var(--down); min-height: 1.4em; }
+.cform__msg:empty { display: none; }
+
+/* Enviado (C03) */
+.sent { padding: 40px; border: 1px solid var(--line-strong); background: var(--surface); }
+.sent__top { display: flex; align-items: center; gap: 28px; }
+.sent__protocol { font-size: 12px; color: var(--accent); }
+.sent__protocol span { margin-left: 12px; }
+.sent__title { margin-top: 20px; font-size: clamp(48px, 6.1vw, 88px); outline: none; }
+.sent__title:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 4px; }
+.sent__text { margin-top: 20px; max-width: 600px; font-size: 17px; line-height: 1.55; color: var(--text-muted); }
+.sent__actions { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+
+/* Canais */
+.channels { padding-top: 40px; }
+.channels__title { font-size: 13px; }
+.channels__list { margin-top: 12px; display: grid; gap: 12px; }
+.channels__card {
+  position: relative; display: grid; gap: 4px; min-height: 92px; padding: 18px 20px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+a.channels__card:hover { border-color: var(--line-strong); }
+a.channels__card:hover .channels__email { text-decoration: underline; text-underline-offset: 4px; }
+.channels__label { font-size: 11px; color: var(--accent); }
+.channels__email { font-size: 18px; font-weight: 500; }
+.channels__note-line { font-size: 13px; color: var(--text-muted); }
+.channels__arrow { position: absolute; right: 22px; top: 16px; font-size: 14px; transition: transform var(--dur-base) var(--ease-out); }
+a.channels__card:hover .channels__arrow { transform: translate(3px, -3px); }
+.channels__note { margin-top: 24px; font-size: 13px; color: var(--text-muted); }
+
+/* ================= FAQ ================= */
+.faq { padding-bottom: 120px; }
+.faq__list { margin-top: 40px; border-top: 1px solid var(--line-strong); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__q {
+  display: grid; grid-template-columns: 48px 1fr 44px; align-items: center;
+  min-height: 88px; padding: 0 24px; cursor: pointer; list-style: none;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q:hover .faq__qtext { text-decoration: underline; text-underline-offset: 4px; }
+.faq__n { font-size: 12px; color: var(--accent); }
+.faq__qtext { font-size: 20px; font-weight: 500; }
+.faq__icon { justify-self: end; font-size: 22px; }
+.faq__icon::before { content: "+"; }
+.faq__item[open] .faq__icon::before { content: "−"; }
+.faq__a { padding: 0 96px 32px 72px; max-width: 1000px; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 1199px) {
+  .chero__grid { grid-template-columns: 1fr; }
+  .term { max-width: 600px; }
+  .cform-sec__grid { grid-template-columns: 1fr; }
+  .channels { padding-top: 0; }
+}
+@media (max-width: 1023px) {
+  .csec { padding-block: 72px; }
+}
+@media (max-width: 639px) {
+  .chero__title { font-size: clamp(64px, 20vw, 120px); }
+  .chero__lead { font-size: 18px; margin-top: 24px; }
+  .term__body { font-size: 12px; padding: 20px 16px; }
+  .cform__row { grid-template-columns: 1fr; }
+  .cform__foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .sent { padding: 24px; }
+  .sent__actions { gap: 24px; }
+  .faq__q { grid-template-columns: 36px 1fr 32px; padding: 16px 8px; }
+  .faq__qtext { font-size: 17px; }
+  .faq__a { padding: 0 8px 24px 44px; }
+}

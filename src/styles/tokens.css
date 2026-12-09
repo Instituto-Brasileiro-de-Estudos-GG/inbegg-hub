@@ -154,3 +154,25 @@ html[data-motion="reduced"] *::after {
 .skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 100;
   background: var(--highlight); color: var(--on-highlight); padding: var(--space-3) var(--space-4); font: 500 1rem var(--font-sans); }
 .skip-link:focus { top: var(--space-2); }
+
+/* ---------- alturas presas no topo (header e subnav) ---------- */
+:root {
+  --header-h: 80px;
+  --subnav-h: 64px;
+  --sticky-offset: var(--header-h);
+}
+@media (max-width: 1365px) {
+  :root { --header-h: 64px; --subnav-h: 56px; }
+}
+html:has(.subnav) { --sticky-offset: calc(var(--header-h) + var(--subnav-h)); }
+
+/* ---------- terminal do Contato: sempre escuro nos dois temas (Figma, ART · Terminal de roteamento) ---------- */
+:root {
+  --term-bg:     #08090b;
+  --term-line:   #252932;
+  --term-text:   #edebe4;
+  --term-muted:  #8b909a;
+  --term-accent: #ffd23f;
+  --term-red:    #ff4d55;
+  --term-green:  #2bd47d;
+}

@@ -647,3 +647,19 @@ html[data-motion="reduced"] .ticker__track { width: auto; flex-wrap: wrap; row-g
 .nf { padding-block: 96px 120px; }
 .nf__title { font-size: clamp(160px, 25vw, 360px); margin-top: 16px; }
 .nf__lead { margin: 16px 0 40px; max-width: 560px; font-size: 20px; }
+
+/* ================= PÁGINAS INTERNAS (comum) ================= */
+.tone-bg--Blue { background: var(--brics-blue); }
+.tone-bg--Green { background: var(--brics-green); }
+.tone-bg--Yellow { background: var(--brics-yellow); }
+.tone-bg--Saffron { background: var(--brics-saffron); }
+.tone-bg--Red { background: var(--brics-red); }
+.tone-bg--Ink { background: var(--text); }
+
+/* ---------- breadcrumb (comum às páginas internas) ---------- */
+.breadcrumb { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0; }
+.breadcrumb li + li::before { content: "/"; margin-inline: 14px; }
+.breadcrumb a { color: inherit; text-decoration: none; display: inline-flex; min-height: 24px; align-items: center; }
+.breadcrumb a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+

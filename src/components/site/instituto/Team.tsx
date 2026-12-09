@@ -1,0 +1,113 @@
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+import data from "@/content/instituto.json";
+import { gsap, useGSAP, MQ } from "@/lib/motion/gsap";
+
+/**
+ * I05 · Equipe. Contadores 4 · 3 · 50 com count-up (snap 1) uma vez, ao entrar.
+ * Linhas da tabela revelam em sequência (só opacity e y, regra de motion do projeto).
+ * Card amarelo da Rede em parallax leve (y −30).
+ */
+export function Team() {
+  const root = useRef<HTMLElement>(null);
+  const t = data.team;
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        gsap.utils.toArray<HTMLElement>(".team__num").forEach((el) => {
+          const end = Number(el.dataset.value);
+          const state = { v: 0 };
+          el.textContent = "0";
+          gsap.to(state, {
+            v: end,
+            duration: 1.4,
+            ease: "power3.out",
+            snap: { v: 1 },
+            onUpdate: () => (el.textContent = String(state.v)),
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          });
+        });
+        gsap.from(".team__row", {
+          y: 12,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.06,
+          scrollTrigger: { trigger: ".team__table", start: "top 80%", once: true },
+        });
+        gsap.fromTo(
+          ".team__network",
+          { y: 30 },
+          { y: -30, ease: "none", scrollTrigger: { trigger: ".team__body", start: "top bottom", end: "bottom top", scrub: true } },
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} id="equipe" className="isec team" aria-labelledby="equipe-title" data-section>
+      <div className="wrap">
+        <h2 id="equipe-title" className="eyebrow">
+          <span className="eyebrow__index">{t.index}</span>
+          <span>{t.label}</span>
+        </h2>
+        <ul className="team__stats">
+          {t.stats.map((s) => (
+            <li key={s.label}>
+              <span className="display team__stat">
+                <span className="team__num" data-value={s.value} aria-hidden="true">
+                  {s.value}
+                </span>
+                <span className="sr-only">{s.value}</span>
+              </span>
+              <span className="mono team__stat-label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="team__body">
+          <div>
+            <table className="team__table">
+              <caption className="sr-only">Núcleo de 2027: pasta, função e regime de cada posição</caption>
+              <thead>
+                <tr>
+                  {t.columns.map((c) => (
+                    <th key={c} scope="col" className="mono">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.roles.map(([pasta, funcao, regime]) => (
+                  <tr key={funcao} className="team__row">
+                    <td className="mono team__pasta">{pasta}</td>
+                    <th scope="row" className="team__funcao">
+                      {funcao}
+                    </th>
+                    <td className="mono team__regime">{regime}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="team__note">{t.note}</p>
+          </div>
+          <aside className="team__network" aria-labelledby="rede-title">
+            <p className="mono team__network-label">{t.network.label}</p>
+            <h3 id="rede-title" className="display team__network-title">
+              {t.network.title}
+            </h3>
+            <p className="team__network-text">{t.network.text}</p>
+            <Link className="btn btn--primary" href={t.network.cta.href}>
+              {t.network.cta.label} <span className="btn__arrow" aria-hidden="true">↗</span>
+            </Link>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
