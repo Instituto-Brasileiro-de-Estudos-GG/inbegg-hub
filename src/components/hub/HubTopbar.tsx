@@ -1,0 +1,53 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { hubModules } from "@/content/hub";
+import { Clock } from "@/components/site/Clock";
+import { useDialogUrl } from "@/components/ui/Dialog";
+
+/** Topbar do Hub (Figma 18:7733): trilha, busca global (Ctrl/⌘+K), relógio e conta. */
+export function HubTopbar() {
+  const pathname = usePathname();
+  const { open, current } = useDialogUrl();
+  const mod = hubModules.find((m) => pathname.startsWith(`/hub/${m.slug}`));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (current !== "busca") open("busca");
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, current]);
+
+  return (
+    <header className="hub-top">
+      <nav aria-label="Você está em" className="breadcrumb mono hub-top__crumbs">
+        <ol>
+          <li>
+            <Link href="/hub/observatorio">/Hub</Link>
+          </li>
+          {mod && <li aria-current="page">{mod.label}</li>}
+          {mod?.slug === "observatorio" && <li aria-hidden="true">Visão geral</li>}
+        </ol>
+      </nav>
+      <button type="button" className="hub-search" onClick={() => open("busca")} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+        <span aria-hidden="true">⌕</span>
+        <span className="hub-search__ph">Buscar país, indicador ou estudo</span>
+        <kbd className="mono hub-search__kbd" aria-hidden="true">
+          ⌘K
+        </kbd>
+      </button>
+      <div className="hub-top__clock">
+        <Clock />
+      </div>
+      <Link href="/entrar" className="btn btn--primary hub-top__login">
+        Entrar <span className="btn__arrow" aria-hidden="true">↗</span>
+      </Link>
+    </header>
+  );
+}

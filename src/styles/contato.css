@@ -59,25 +59,6 @@
 .field__error { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--down); }
 .field__error-icon { flex: none; margin-top: 2px; }
 
-/* Assunto: rádios com cara de chip; o input continua nativo (teclado e leitor de tela) */
-.chips__list { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  position: relative;
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 44px; padding: 0 14px;
-  font-size: 11px; letter-spacing: 0.08em;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-.chip__input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip__box { width: 8px; height: 8px; background: var(--line); }
-.chip:hover { background: var(--surface-2); }
-.chip:has(.chip__input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.chip:has(.chip__input:checked) .chip__box { background: var(--highlight); }
-.chip:has(.chip__input:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .cform__privacy { max-width: 560px; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 .cform__privacy a { color: var(--text); text-underline-offset: 3px; }

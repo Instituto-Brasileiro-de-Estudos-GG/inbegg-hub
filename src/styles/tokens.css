@@ -176,3 +176,8 @@ html:has(.subnav) { --sticky-offset: calc(var(--header-h) + var(--subnav-h)); }
   --term-red:    #ff4d55;
   --term-green:  #2bd47d;
 }
+
+/* ---------- fundo atrás de popups (Figma 06 · P01–P22) ---------- */
+:root { --backdrop: #0b0b0c66; }
+:root[data-theme="dark"] { --backdrop: #000000a6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --backdrop: #000000a6; } }
