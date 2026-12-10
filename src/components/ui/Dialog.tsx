@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { gsap, motionAllowed } from "@/lib/motion/gsap";
+import "@/styles/dialog.css";
 
 const DialogCloseCtx = createContext<() => void>(() => {});
 /** Fecha o popup atual (para botões Cancelar dentro do conteúdo). */

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import data from "@/content/instituto.json";
 import { gsap, useGSAP, MQ } from "@/lib/motion/gsap";
 
@@ -13,6 +13,23 @@ import { gsap, useGSAP, MQ } from "@/lib/motion/gsap";
 export function Team() {
   const root = useRef<HTMLElement>(null);
   const t = data.team;
+  const people = t.people as Record<string, { name: string; initials: string; fullName: string; bio: string; photo?: string } | undefined>;
+  // aberta por hover (mouse) ou fixada por clique/teclado
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
+  const open = pinned ?? hovered;
+
+  useGSAP(
+    () => {
+      if (!open) return;
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        gsap.from(`[data-panel="${CSS.escape(open)}"] .team__panel-inner`, { y: -8, opacity: 0, duration: 0.35, ease: "power3.out" });
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [open] },
+  );
 
   useGSAP(
     () => {
@@ -72,7 +89,7 @@ export function Team() {
         <div className="team__body">
           <div>
             <table className="team__table">
-              <caption className="sr-only">Núcleo de 2027: pasta, função e regime de cada posição</caption>
+              <caption className="sr-only">Núcleo de 2027: pasta, função e regime de cada posição. Abra a função para ver quem ocupa.</caption>
               <thead>
                 <tr>
                   {t.columns.map((c) => (
@@ -82,17 +99,80 @@ export function Team() {
                   ))}
                 </tr>
               </thead>
-              <tbody>
-                {t.roles.map(([pasta, funcao, regime]) => (
-                  <tr key={funcao} className="team__row">
-                    <td className="mono team__pasta">{pasta}</td>
-                    <th scope="row" className="team__funcao">
-                      {funcao}
-                    </th>
-                    <td className="mono team__regime">{regime}</td>
-                  </tr>
-                ))}
-              </tbody>
+              {t.roles.map(([pasta, funcao, regime], i) => {
+                const person = people[funcao];
+                const isOpen = open === funcao;
+                const pid = `team-panel-${i}`;
+                return (
+                  <tbody
+                    key={funcao}
+                    className={`team__group ${isOpen ? "is-open" : ""}`}
+                    onMouseEnter={(e) => {
+                      if ((e.nativeEvent as PointerEvent).pointerType !== "touch") setHovered(funcao);
+                    }}
+                    onMouseLeave={() => setHovered((h) => (h === funcao ? null : h))}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape" && isOpen) {
+                        setPinned(null);
+                        setHovered(null);
+                      }
+                    }}
+                  >
+                    <tr className="team__row">
+                      <td className="mono team__pasta">{pasta}</td>
+                      <th scope="row" className="team__funcao">
+                        <button
+                          type="button"
+                          className="team__toggle"
+                          aria-expanded={isOpen}
+                          aria-controls={pid}
+                          onClick={() => {
+                            setPinned(pinned === funcao ? null : funcao);
+                            if (pinned === funcao) setHovered(null);
+                          }}
+                        >
+                          {funcao}
+                          <span className="team__chev mono" aria-hidden="true">
+                            {isOpen ? "−" : "+"}
+                          </span>
+                        </button>
+                      </th>
+                      <td className="mono team__regime">{regime}</td>
+                    </tr>
+                    <tr className="team__panel" id={pid} data-panel={funcao} hidden={!isOpen}>
+                      <td colSpan={3}>
+                        {person ? (
+                          <div className="team__panel-inner">
+                            {person.photo ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img className="team__photo team__photo--img" src={person.photo} alt={`Retrato de ${person.name}`} width={120} height={120} loading="lazy" />
+                            ) : (
+                              <div className="team__photo" role="img" aria-label={`Foto de ${person.name} (em breve)`}>
+                                <span className="display">{person.initials}</span>
+                              </div>
+                            )}
+                            <div>
+                              <p className="team__name">{person.name}</p>
+                              <p className="mono team__fullname">{person.fullName}</p>
+                              <p className="team__bio">{person.bio}</p>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="team__panel-inner team__panel-inner--tba">
+                            <div className="team__photo team__photo--tba" aria-hidden="true">
+                              <span className="display">?</span>
+                            </div>
+                            <div>
+                              <p className="team__name">A anunciar</p>
+                              <p className="team__bio">{t.tbaText}</p>
+                            </div>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  </tbody>
+                );
+              })}
             </table>
             <p className="team__note">{t.note}</p>
           </div>

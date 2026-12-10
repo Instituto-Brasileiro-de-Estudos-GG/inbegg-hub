@@ -17,7 +17,7 @@ export const hero = {
   lead:
     "Observatório independente que conecta o Brasil aos mercados do Sul Global na economia dos jogos: dados abertos, pesquisa aplicada e rotas de cooperação para estúdios, governos e investidores.",
   primary: { label: "Explorar observatório", href: "/hub/observatorio" },
-  secondary: { label: "Ler o manifesto", href: "/instituto#missao" },
+  secondary: { label: "Ler o manifesto", href: "/?modal=manifesto" },
 };
 
 export const ticker = [
@@ -113,10 +113,10 @@ export const publications = {
   label: "Publicações recentes",
   all: { label: "Ver todas", href: "/publicacoes" },
   items: [
-    { type: "/Artigo", meta: "22 MAI", dateTime: "2026-05-22", title: "Por que o Brasil precisa de uma política industrial para games", author: "Eder Bronson", cover: "bars" },
-    { type: "/Whitepaper", meta: "Em breve", title: "Gargalos da dolarização e rotas alternativas de publishing no Sul Global", author: "InBEGG · Pesquisa", cover: "fx" },
-    { type: "/Radar", meta: "ECA Digital", title: "O que muda com a vedação de loot boxes para crianças e adolescentes", author: "Radar Regulatório", cover: "blocked" },
-    { type: "/Artigo", meta: "12 MAR", dateTime: "2026-03-12", title: "BRICS e a geopolítica das plataformas de distribuição digital", author: "Gustavo Tribiani", cover: "grid" },
+    { slug: "politica-industrial-para-games", type: "/Artigo", meta: "22 MAI", dateTime: "2026-05-22", title: "Por que o Brasil precisa de uma política industrial para games", author: "Eder Bronson", cover: "bars" },
+    { slug: "gargalos-da-dolarizacao", type: "/Whitepaper", meta: "Em breve", title: "Gargalos da dolarização e rotas alternativas de publishing no Sul Global", author: "InBEGG · Pesquisa", cover: "fx" },
+    { slug: "eca-digital-loot-boxes", type: "/Radar", meta: "ECA Digital", title: "O que muda com a vedação de loot boxes para crianças e adolescentes", author: "Radar Regulatório", cover: "blocked" },
+    { slug: "brics-geopolitica-das-plataformas", type: "/Artigo", meta: "12 MAR", dateTime: "2026-03-12", title: "BRICS e a geopolítica das plataformas de distribuição digital", author: "Gustavo Tribiani", cover: "grid" },
   ],
 };
 

@@ -31,8 +31,8 @@ export const sources: Record<string, DataSource> = {
     id: "abragames",
     name: "Abragames",
     license: "Pesquisa setorial",
-    // Pendência do autor (CLAUDE.md): licença dos dados Abragames ainda não confirmada.
-    license_status: "a_confirmar",
+    // Liberada pelo autor em 10/12/2026 para publicação no Hub.
+    license_status: "ok",
     citation: "Abragames, Pesquisa da Indústria Brasileira de Games",
   },
   worldbank: {
@@ -161,8 +161,9 @@ export const radar: { id: string; iso2: string; title: string; summary: string; 
   { id: "eca-digital", iso2: "BR", title: "ECA Digital", summary: "Loot boxes vedadas para crianças e adolescentes", status: "em_vigor" },
   { id: "marco-legal", iso2: "BR", title: "Marco Legal dos Games", summary: "Lei 14.852/2024 · acesso a fomento", status: "em_vigor" },
   { id: "cn-licenca", iso2: "CN", title: "Licença de publicação", summary: "Aprovação prévia para lançar jogos", status: "exigida" },
-  { id: "in-bloqueio", iso2: "IN", title: "Bloqueio de aplicativos", summary: "Apps chineses barrados desde 2020", status: "monitorar" },
-  { id: "za-classificacao", iso2: "ZA", title: "Classificação etária", summary: "Regras em mapeamento pelo InBEGG", status: "em_estudo" },
+  { id: "in-proga", iso2: "IN", title: "Lei de jogos online", summary: "Jogos com dinheiro real proibidos desde mai 2026", status: "em_vigor" },
+  { id: "id-classificacao", iso2: "ID", title: "IGRS obrigatório", summary: "Jogo sem classificação não circula desde jan 2026", status: "exigida" },
+  { id: "ae-menores", iso2: "AE", title: "Segurança digital da criança", summary: "Verificação de idade em jogos online desde 2026", status: "monitorar" },
 ];
 
 export const library = [
