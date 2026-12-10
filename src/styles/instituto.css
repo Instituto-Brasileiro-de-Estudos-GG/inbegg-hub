@@ -188,6 +188,7 @@
 .team__panel td { padding: 0 0 20px; border-bottom: 1px solid var(--line); }
 .team__panel-inner { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; padding: 16px; background: var(--surface); border: 1px solid var(--line-strong); }
 .team__photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--accent); color: var(--on-accent); font-size: 48px; }
+.team__photo--img { width: 100%; height: auto; object-fit: cover; background: var(--surface-2); }
 .team__photo--tba { background: var(--surface-2); color: var(--text-muted); border: 1px dashed var(--line-strong); }
 .team__name { font-size: 20px; font-weight: 500; }
 .team__fullname { margin-top: 4px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; }

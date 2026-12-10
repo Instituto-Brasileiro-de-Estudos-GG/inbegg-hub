@@ -13,7 +13,7 @@ import { gsap, useGSAP, MQ } from "@/lib/motion/gsap";
 export function Team() {
   const root = useRef<HTMLElement>(null);
   const t = data.team;
-  const people = t.people as Record<string, { name: string; initials: string; fullName: string; bio: string } | undefined>;
+  const people = t.people as Record<string, { name: string; initials: string; fullName: string; bio: string; photo?: string } | undefined>;
   // aberta por hover (mouse) ou fixada por clique/teclado
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
@@ -143,9 +143,14 @@ export function Team() {
                       <td colSpan={3}>
                         {person ? (
                           <div className="team__panel-inner">
-                            <div className="team__photo" role="img" aria-label={`Foto de ${person.name} (em breve)`}>
-                              <span className="display">{person.initials}</span>
-                            </div>
+                            {person.photo ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img className="team__photo team__photo--img" src={person.photo} alt={`Retrato de ${person.name}`} width={120} height={120} loading="lazy" />
+                            ) : (
+                              <div className="team__photo" role="img" aria-label={`Foto de ${person.name} (em breve)`}>
+                                <span className="display">{person.initials}</span>
+                              </div>
+                            )}
                             <div>
                               <p className="team__name">{person.name}</p>
                               <p className="mono team__fullname">{person.fullName}</p>
