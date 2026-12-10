@@ -1,6 +1,6 @@
 "use client";
 
-import { radarRows, themes, norms } from "@/lib/hub/radar";
+import { radarRows, themes, norms, radarUpdated } from "@/lib/hub/radar";
 import { useDialogUrl } from "@/components/ui/Dialog";
 import { useMemberAction } from "../dialogs/SessionDialogs";
 import { PageHead } from "../PageHead";
@@ -12,7 +12,7 @@ export function RadarView() {
   const eca = norms["eca-digital"];
   return (
     <div className="hub-page">
-      <PageHead title="Radar regulatório" lead="Regras de cada país sobre classificação etária, licenças de publicação, loot boxes, proteção de menores e dados." />
+      <PageHead title="Radar regulatório" lead={`Regras de cada país sobre classificação etária, licenças de publicação, loot boxes, proteção de menores e dados. Mapeamento atualizado em ${radarUpdated}; cada célula abre a norma e a fonte.`} />
       <div className="panel radar-matrix">
         <table className="rm">
           <caption className="sr-only">Situação regulatória por país e tema. Células com botão abrem os detalhes da norma.</caption>

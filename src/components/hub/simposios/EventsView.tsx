@@ -18,7 +18,20 @@ const WD = [
   ["S", "Sábado"],
 ];
 
-/** Arquivo .ics para "Adicionar à agenda" (gerado no navegador, sem serviço externo). */
+/** Link do Google Agenda com o evento preenchido (abre a tela de salvar na agenda da pessoa). */
+function googleCalendarUrl() {
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${featured.title} · InBEGG`,
+    dates: "20270422/20270426",
+    details: `${featured.lead}\n\nhttps://inbe.gg/hub/simposios`,
+    location: featured.where,
+    ctz: "America/Sao_Paulo",
+  });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+}
+
+/** Arquivo .ics para Outlook e Apple (gerado no navegador, sem serviço externo). */
 function downloadIcs() {
   const ics = [
     "BEGIN:VCALENDAR",
@@ -156,8 +169,11 @@ export function EventsView() {
                     <button type="button" className="btn ev-feature__cta" onClick={() => run({ modal: "inscricao", params: { id: featured.id } })} aria-haspopup="dialog">
                       Inscrever-se <span className="btn__arrow" aria-hidden="true">↗</span>
                     </button>
+                    <a className="btn ev-feature__ghost" href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer">
+                      + Google Agenda<span className="sr-only"> (abre em nova aba)</span>
+                    </a>
                     <button type="button" className="btn ev-feature__ghost" onClick={downloadIcs}>
-                      + Adicionar à agenda
+                      Outlook / Apple (.ics)
                     </button>
                   </div>
                 </div>

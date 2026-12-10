@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/site/home/Hero";
 import { Ticker } from "@/components/site/home/Ticker";
 import { Axes } from "@/components/site/home/Axes";
@@ -6,6 +7,7 @@ import { Publications } from "@/components/site/home/Publications";
 import { Agenda } from "@/components/site/home/Agenda";
 import { About } from "@/components/site/home/About";
 import { HubTeaser } from "@/components/site/home/HubTeaser";
+import { ManifestoDialog } from "@/components/site/home/ManifestoDialog";
 
 export default function HomePage() {
   return (
@@ -18,6 +20,9 @@ export default function HomePage() {
       <Agenda />
       <About />
       <HubTeaser />
+      <Suspense>
+        <ManifestoDialog />
+      </Suspense>
     </>
   );
 }

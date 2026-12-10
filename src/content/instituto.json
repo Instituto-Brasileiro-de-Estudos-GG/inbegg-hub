@@ -7,24 +7,68 @@
     "kicker": "Pesquisa.  Independência.  Rede.",
     "lead": "Centro de pesquisas independente e sem fins lucrativos que estuda os games como indústria cultural estratégica. Medimos dependência, captura de valor e rotas de cooperação entre o Brasil, o BRICS e o Sul Global.",
     "hud": "> Conselho_  6–8 cadeiras",
-    "tag": [["Sede_", "BR"], ["Fundação_", "2027"], ["Status_", "em formação"]]
+    "tag": [
+      [
+        "Sede_",
+        "BR"
+      ],
+      [
+        "Fundação_",
+        "2027"
+      ],
+      [
+        "Status_",
+        "em formação"
+      ]
+    ]
   },
   "subnav": [
-    { "id": "missao", "n": "01", "label": "Missão" },
-    { "id": "governanca", "n": "02", "label": "Governança" },
-    { "id": "equipe", "n": "03", "label": "Equipe" },
-    { "id": "transparencia", "n": "04", "label": "Transparência" }
+    {
+      "id": "missao",
+      "n": "01",
+      "label": "Missão"
+    },
+    {
+      "id": "governanca",
+      "n": "02",
+      "label": "Governança"
+    },
+    {
+      "id": "equipe",
+      "n": "03",
+      "label": "Equipe"
+    },
+    {
+      "id": "transparencia",
+      "n": "04",
+      "label": "Transparência"
+    }
   ],
   "mission": {
     "index": "/02",
     "label": "Missão e tese",
     "statement": "Enquanto outros medem consumo, o InBEGG mede dependência, captura de valor e rotas de cooperação.",
     "pillars": [
-      { "n": "01", "title": "Observatório", "text": "Dados abertos sobre mercados, custos e plataformas nos países do BRICS, com série histórica e fonte citada." },
-      { "n": "02", "title": "Pesquisa aplicada", "text": "Índice de Soberania, whitepapers e Radar Regulatório para estúdios, governos e investidores." },
-      { "n": "03", "title": "Articulação", "text": "Fóruns, missões e a Ágora Multilateral para abrir rotas de coprodução e distribuição." }
+      {
+        "n": "01",
+        "title": "Observatório",
+        "text": "Dados abertos sobre mercados, custos e plataformas nos países do BRICS, com série histórica e fonte citada."
+      },
+      {
+        "n": "02",
+        "title": "Pesquisa aplicada",
+        "text": "Índice de Soberania, whitepapers e Radar Regulatório para estúdios, governos e investidores."
+      },
+      {
+        "n": "03",
+        "title": "Articulação",
+        "text": "Fóruns, missões e a Ágora Multilateral para abrir rotas de coprodução e distribuição."
+      }
     ],
-    "lens": { "tag": "Lente, não bandeira", "text": "Multipolaridade é tratada como fato a medir, não como projeto político. Por isso o instituto dialoga com parceiros de qualquer bloco." }
+    "lens": {
+      "tag": "Lente, não bandeira",
+      "text": "Multipolaridade é tratada como fato a medir, não como projeto político. Por isso o instituto dialoga com parceiros de qualquer bloco."
+    }
   },
   "council": {
     "index": "/03",
@@ -32,49 +76,172 @@
     "title": "Quem orienta",
     "intro": "De 6 a 8 conselheiros honoríficos se reúnem a cada trimestre para orientar a estratégia e validar a metodologia. Os nomes são anunciados após o aceite formal dos convites.",
     "seats": [
-      { "n": "01", "group": "Academia", "short": "ACAD", "name": null, "focus": "Economia política da cultura", "status": "Convite · 2027", "color": "Blue" },
-      { "n": "02", "group": "Academia", "short": "ACAD", "name": null, "focus": "Cultura digital e plataformas", "status": "Convite · 2027", "color": "Blue" },
-      { "n": "03", "group": "Indústria", "short": "IND", "name": null, "focus": "Estúdio brasileiro exportador", "status": "Convite · 2027", "color": "Green" },
-      { "n": "04", "group": "Indústria", "short": "IND", "name": null, "focus": "Publisher brasileiro", "status": "Convite · 2027", "color": "Green" },
-      { "n": "05", "group": "Internacional", "short": "CN", "name": null, "focus": "China", "status": "Convite · 2027", "color": "Red" },
-      { "n": "06", "group": "Internacional", "short": "IN", "name": null, "focus": "Índia", "status": "Convite · 2027", "color": "Saffron" },
-      { "n": "07", "group": "Internacional", "short": "ZA", "name": null, "focus": "Rússia ou África do Sul", "status": "Opcional", "color": "Yellow" },
-      { "n": "08", "group": "Internacional", "short": "REG", "name": null, "focus": "Regulação global", "status": "Opcional", "color": "Ink" }
+      {
+        "n": "01",
+        "group": "Academia",
+        "short": "ACAD",
+        "name": null,
+        "focus": "Economia política da cultura",
+        "status": "Convite · 2027",
+        "color": "Blue"
+      },
+      {
+        "n": "02",
+        "group": "Academia",
+        "short": "ACAD",
+        "name": null,
+        "focus": "Cultura digital e plataformas",
+        "status": "Convite · 2027",
+        "color": "Blue"
+      },
+      {
+        "n": "03",
+        "group": "Indústria",
+        "short": "IND",
+        "name": null,
+        "focus": "Estúdio brasileiro exportador",
+        "status": "Convite · 2027",
+        "color": "Green"
+      },
+      {
+        "n": "04",
+        "group": "Indústria",
+        "short": "IND",
+        "name": null,
+        "focus": "Publisher brasileiro",
+        "status": "Convite · 2027",
+        "color": "Green"
+      },
+      {
+        "n": "05",
+        "group": "Internacional",
+        "short": "CN",
+        "name": null,
+        "focus": "China",
+        "status": "Convite · 2027",
+        "color": "Red"
+      },
+      {
+        "n": "06",
+        "group": "Internacional",
+        "short": "IN",
+        "name": null,
+        "focus": "Índia",
+        "status": "Convite · 2027",
+        "color": "Saffron"
+      },
+      {
+        "n": "07",
+        "group": "Internacional",
+        "short": "ZA",
+        "name": null,
+        "focus": "Rússia ou África do Sul",
+        "status": "Opcional",
+        "color": "Yellow"
+      },
+      {
+        "n": "08",
+        "group": "Internacional",
+        "short": "REG",
+        "name": null,
+        "focus": "Regulação global",
+        "status": "Opcional",
+        "color": "Ink"
+      }
     ],
     "pending": "Nome a anunciar",
-    "scientific": { "label": "Conselho científico", "text": "Valida a metodologia do Índice de Soberania. Nenhum financiador interfere no método." }
+    "scientific": {
+      "label": "Conselho científico",
+      "text": "Valida a metodologia do Índice de Soberania. Nenhum financiador interfere no método."
+    }
   },
   "team": {
     "index": "/04",
     "label": "Equipe",
     "stats": [
-      { "value": 4, "label": "Profissionais fixos" },
-      { "value": 3, "label": "Meio período ou projeto" },
-      { "value": 50, "label": "Pesquisadores associados · meta 2027" }
+      {
+        "value": 4,
+        "label": "Profissionais fixos"
+      },
+      {
+        "value": 3,
+        "label": "Meio período ou projeto"
+      },
+      {
+        "value": 50,
+        "label": "Pesquisadores associados · meta 2027"
+      }
     ],
-    "columns": ["Pasta", "Função", "Regime"],
+    "columns": [
+      "Pasta",
+      "Função",
+      "Regime"
+    ],
     "roles": [
-      ["Direção executiva", "Presidência", "Fixo"],
-      ["Direção executiva", "Operações e Captação", "Fixo"],
-      ["Pesquisa e dados", "Diretoria de Pesquisa", "Fixo"],
-      ["Pesquisa e dados", "Dados e Inteligência de Mercado", "Fixo"],
-      ["Pesquisa e dados", "Rede e Publicações", "Meio período"],
-      ["Produto e comunicação", "Product Design e Front-end", "Por projeto"],
-      ["Produto e comunicação", "Comunicação e Eventos", "Por projeto"]
+      [
+        "Direção executiva",
+        "Presidência",
+        "Fixo"
+      ],
+      [
+        "Direção executiva",
+        "Operações e Captação",
+        "Fixo"
+      ],
+      [
+        "Pesquisa e dados",
+        "Diretoria de Pesquisa",
+        "Fixo"
+      ],
+      [
+        "Pesquisa e dados",
+        "Dados e Inteligência de Mercado",
+        "Fixo"
+      ],
+      [
+        "Pesquisa e dados",
+        "Rede e Publicações",
+        "Meio período"
+      ],
+      [
+        "Produto e comunicação",
+        "Product Design e Front-end",
+        "Por projeto"
+      ],
+      [
+        "Produto e comunicação",
+        "Comunicação e Eventos",
+        "Por projeto"
+      ]
     ],
     "note": "Relações Internacionais entram em 2028, com as missões e o Hub de Negócios.",
     "network": {
       "label": "Rede de pesquisadores associados",
       "title": "Pesquise com a gente",
       "text": "Missões de pesquisa, níveis de contribuição e crédito público no portal. Exige ORCID ou Lattes.",
-      "cta": { "label": "Quero participar", "href": "/contato?assunto=pesquisador#formulario" }
-    }
+      "cta": {
+        "label": "Quero participar",
+        "href": "/contato?assunto=pesquisador#formulario"
+      }
+    },
+    "people": {
+      "Presidência": {
+        "name": "Eder Bronson",
+        "initials": "EB",
+        "fullName": "Eder Bruno Almeida Teodoro",
+        "bio": "Fundador do InBEGG. Tecnólogo em Sistemas para Internet e MBA em Negócios e Inovação pela FIAP, conclui em 2026 a pós-graduação em negócios de jogos digitais na ESPM. Desde 2023 dirige a Set, empresa de sites, apps e software gamificado, onde atua como Gaming Manager, e dá aulas como professor. Antes, trabalhou com comunicação e política cultural: ajudou a implantar o Sistema Nacional de Cultura em Juquitiba (SP)."
+      }
+    },
+    "tbaText": "Posição em seleção. O nome é publicado depois do aceite formal."
   },
   "transparency": {
     "index": "/05",
     "label": "Transparência",
     "title": "Contas abertas",
-    "cap": { "value": 30, "label": "Teto máximo por financiador" },
+    "cap": {
+      "value": 30,
+      "label": "Teto máximo por financiador"
+    },
     "rules": [
       "Lista de financiadores publicada no site.",
       "Recursos de governos estrangeiros só em projetos com escopo e resultados públicos.",
@@ -84,22 +251,62 @@
     "revenue": {
       "label": "Receita · meta do ano 1",
       "items": [
-        { "pct": 50, "label": "Editais e fomento", "color": "Blue" },
-        { "pct": 25, "label": "Projetos sob demanda", "color": "Green" },
-        { "pct": 15, "label": "Patrocínio de eventos", "color": "Yellow" },
-        { "pct": 10, "label": "Assinaturas corporativas", "color": "Saffron" }
+        {
+          "pct": 50,
+          "label": "Editais e fomento",
+          "color": "Blue"
+        },
+        {
+          "pct": 25,
+          "label": "Projetos sob demanda",
+          "color": "Green"
+        },
+        {
+          "pct": 15,
+          "label": "Patrocínio de eventos",
+          "color": "Yellow"
+        },
+        {
+          "pct": 10,
+          "label": "Assinaturas corporativas",
+          "color": "Saffron"
+        }
       ],
       "note": "Meta do plano, não receita realizada. O realizado sai no relatório institucional anual."
     },
     "docs": {
       "label": "Documentos",
       "items": [
-        { "title": "Manifesto Fundador", "status": "2027", "href": null },
-        { "title": "Estatuto Social", "status": "2027", "href": null },
-        { "title": "Lista de financiadores", "status": "2027", "href": null },
-        { "title": "Política de conflito de interesses", "status": "2027", "href": null },
-        { "title": "Relatório institucional", "status": "Anual", "href": null },
-        { "title": "Política de Privacidade", "status": "Publicada", "href": "/privacidade" }
+        {
+          "title": "Manifesto Fundador",
+          "status": "2027",
+          "href": null
+        },
+        {
+          "title": "Estatuto Social",
+          "status": "2027",
+          "href": null
+        },
+        {
+          "title": "Lista de financiadores",
+          "status": "2027",
+          "href": null
+        },
+        {
+          "title": "Política de conflito de interesses",
+          "status": "2027",
+          "href": null
+        },
+        {
+          "title": "Relatório institucional",
+          "status": "Anual",
+          "href": null
+        },
+        {
+          "title": "Política de Privacidade",
+          "status": "Publicada",
+          "href": "/privacidade"
+        }
       ]
     }
   }

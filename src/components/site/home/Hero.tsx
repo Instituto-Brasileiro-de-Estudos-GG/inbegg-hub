@@ -170,8 +170,8 @@ export function Hero() {
             <Link className="btn btn--primary" href={hero.primary.href}>
               {hero.primary.label} <span className="btn__arrow" aria-hidden="true">↗</span>
             </Link>
-            <Link className="btn btn--ghost" href={hero.secondary.href}>
-              {hero.secondary.label} <span className="btn__arrow" aria-hidden="true">↗</span>
+            <Link className="btn btn--ghost" href={hero.secondary.href} scroll={false} aria-haspopup="dialog">
+              {hero.secondary.label} <span className="btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

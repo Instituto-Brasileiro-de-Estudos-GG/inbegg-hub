@@ -87,10 +87,14 @@ function DocBody() {
             <span className="sr-only"> (abre em nova aba)</span>
           </a>
         )}
+        <a className="btn btn--outline" href={`/api/biblioteca/${d.id}`} download>
+          Baixar PDF <span className="sr-only">(ficha do InBEGG)</span>
+        </a>
         <button type="button" className="btn btn--outline" onClick={copy} disabled={!d.abnt}>
           Copiar citação
         </button>
       </div>
+      <p className="drawer__src">O PDF é a ficha de leitura do InBEGG; o texto integral fica com a editora.</p>
       <p className="ptable__copied" role="status">
         {msg}
       </p>

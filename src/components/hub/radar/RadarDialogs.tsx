@@ -67,11 +67,12 @@ function NormBody() {
           </ol>
         </>
       )}
+      {n.source && <p className="mono pdlg__src">Fonte: {n.source.label}</p>}
       <p className="pdlg__info">Conteúdo informativo, não é parecer jurídico.</p>
       <div className="pdlg__actions">
         {n.source?.url && (
           <a className="btn btn--primary" href={n.source.url} target="_blank" rel="noopener noreferrer">
-            Texto oficial <span className="btn__arrow" aria-hidden="true">↗</span>
+            Ver fonte <span className="btn__arrow" aria-hidden="true">↗</span>
             <span className="sr-only"> (abre em nova aba)</span>
           </a>
         )}

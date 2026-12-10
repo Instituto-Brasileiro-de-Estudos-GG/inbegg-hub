@@ -174,3 +174,25 @@
   .team__network-title { font-size: 44px; }
   .transp__grid { grid-template-columns: 1fr; }
 }
+
+/* Equipe · acordeão (hover abre; clique/Enter fixa; Esc fecha) */
+.team__table tbody th.team__funcao { padding: 0; }
+.team__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 48px; padding: 0 8px 0 0;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.team__toggle:hover, .team__group.is-open .team__toggle { color: var(--accent); }
+.team__chev { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-strong); font-size: 14px; }
+.team__group.is-open .team__row > * { border-bottom-color: transparent; }
+.team__panel td { padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+.team__panel-inner { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; padding: 16px; background: var(--surface); border: 1px solid var(--line-strong); }
+.team__photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--accent); color: var(--on-accent); font-size: 48px; }
+.team__photo--tba { background: var(--surface-2); color: var(--text-muted); border: 1px dashed var(--line-strong); }
+.team__name { font-size: 20px; font-weight: 500; }
+.team__fullname { margin-top: 4px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+.team__bio { margin-top: 10px; font-size: 15px; line-height: 1.55; }
+@media (max-width: 639px) {
+  .team__panel-inner { grid-template-columns: 72px minmax(0, 1fr); }
+  .team__photo { font-size: 28px; }
+}
