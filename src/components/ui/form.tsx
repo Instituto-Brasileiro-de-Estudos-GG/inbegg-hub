@@ -127,7 +127,7 @@ export function Field(props: FieldProps) {
     );
   } else {
     const { as: _a, ...r } = rest as { as?: "input" } & React.InputHTMLAttributes<HTMLInputElement>;
-    control = <input {...r} {...common} className="field__input" />;
+    control = <input {...r} {...common} className={`field__input ${(r as { className?: string }).className ?? ""}`.trim()} />;
   }
   return (
     <div className="field">

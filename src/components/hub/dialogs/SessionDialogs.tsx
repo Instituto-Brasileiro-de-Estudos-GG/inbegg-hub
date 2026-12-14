@@ -1,10 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { Dialog, useDialogClose, useDialogUrl } from "@/components/ui/Dialog";
 import { useSession } from "@/lib/demo/session";
-import { useToast } from "@/components/ui/Toasts";
 
 /**
  * Ação de membro feita por visitante abre o P19; depois do login a ação é retomada (SPEC, Popups do Hub).
@@ -43,18 +42,14 @@ export function GateDialog() {
 }
 
 function GateBody() {
-  const { setRole, pending, setPending } = useSession();
-  const close = useDialogClose();
+  const { pending, setPending } = useSession();
   const router = useRouter();
-  const toast = useToast();
-  const enter = () => {
-    setRole("membro");
-    toast({ kind: "info", title: "Modo demonstração", text: "Você está vendo o Hub como membro. Nenhum dado é gravado." });
-    if (pending) {
-      const href = pending;
-      setPending(null);
-      router.replace(href, { scroll: false });
-    } else close();
+  const pathname = usePathname();
+  // depois do login, volta exatamente para a ação pendente (ou para a página atual)
+  const next = encodeURIComponent(pending ?? pathname);
+  const go = (path: string) => {
+    setPending(null);
+    router.push(`${path}?next=${next}`);
   };
   return (
     <div className="pdlg">
@@ -66,15 +61,14 @@ function GateBody() {
         Conexões, Ágora e Calculadora são para membros. A conta é gratuita.
       </p>
       <div className="pdlg__actions">
-        <button type="button" className="btn btn--primary" onClick={enter}>
+        <button type="button" className="btn btn--primary" onClick={() => go("/entrar")}>
           Entrar
         </button>
-        <button type="button" className="btn btn--outline" onClick={enter}>
+        <button type="button" className="btn btn--outline" onClick={() => go("/cadastro")}>
           Criar conta
         </button>
       </div>
       <p className="pdlg__note">Depois do login, você volta exatamente para esta ação.</p>
-      <p className="pdlg__demo mono">Demonstração: o login real entra com o Supabase. Aqui, entrar só simula a sessão.</p>
     </div>
   );
 }

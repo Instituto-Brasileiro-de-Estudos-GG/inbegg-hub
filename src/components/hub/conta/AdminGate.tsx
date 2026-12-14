@@ -1,15 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { demoUser, roleLabel, useSession } from "@/lib/demo/session";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { roleLabel, useSession } from "@/lib/demo/session";
 
 /**
  * /admin no modo demonstração. Editor vê o aviso de etapa futura; os demais veem o S04 (403, Figma 108:19195).
  * Com o Supabase, a checagem vira server-side (forbidden()) com user_roles e exige 2FA.
  */
 export function AdminGate() {
-  const { role, ready } = useSession();
-  if (!ready) return <div className="hub-page" aria-busy="true" />;
+  const { role, ready, mfa, user } = useSession();
+  const router = useRouter();
+  const needsLogin = ready && role === "visitante";
+  const needsMfa = ready && role === "editor" && !mfa;
+  useEffect(() => {
+    // sem sessão: /entrar?next=; editor sem 2FA nesta sessão: desafio antes do painel (SPEC §6)
+    if (needsLogin) router.replace("/entrar?next=/admin");
+    else if (needsMfa) router.replace("/entrar/2fa?next=/admin");
+  }, [needsLogin, needsMfa, router]);
+  if (!ready || needsLogin || needsMfa) return <div className="hub-page" aria-busy="true" />;
   if (role === "editor")
     return (
       <div className="hub-page">
@@ -30,12 +40,12 @@ export function AdminGate() {
           Acesso negado
         </h1>
         <p className="s403__text">
-          Esta área é para editores e admins do InBEGG. {role === "visitante" ? "Você não está logado" : `Sua conta é de ${roleLabel[role].toLowerCase()}`}, por isso o painel não abre.
+          Esta área é para editores e admins do InBEGG. Sua conta é de {roleLabel[role].toLowerCase()}, por isso o painel não abre.
         </p>
         <dl className="drawer__meta">
           <div>
             <dt className="mono">Sua conta</dt>
-            <dd>{role === "visitante" ? "Visitante" : `${demoUser.name} · ${roleLabel[role].toLowerCase()}`}</dd>
+            <dd>{`${user.name} · ${roleLabel[role].toLowerCase()}`}</dd>
           </div>
           <div>
             <dt className="mono">Área pedida</dt>

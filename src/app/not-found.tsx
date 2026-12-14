@@ -18,7 +18,7 @@ export default function NotFound() {
           404
         </h1>
         <p className="nf__lead">
-          Esta página ainda não foi construída ou o endereço mudou. O site está em desenvolvimento: por enquanto só a Home está no ar.
+          O endereço mudou ou a página não existe. Volte ao início ou use o menu para achar o que procura.
         </p>
         <Link className="btn btn--primary" href="/">
           Ir para o início <span className="btn__arrow" aria-hidden="true">↗</span>
