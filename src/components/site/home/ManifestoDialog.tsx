@@ -32,13 +32,24 @@ function ManifestoCredits() {
         const view = root.current!.querySelector<HTMLElement>(".manifesto__view")!;
         const roll = root.current!.querySelector<HTMLElement>(".manifesto__roll")!;
         const dist = () => roll.offsetHeight + view.clientHeight;
-        // ~38 px/s: dá para ler com calma
-        tween.current = gsap.fromTo(
-          roll,
-          { y: () => view.clientHeight },
-          { y: () => -roll.offsetHeight, duration: () => dist() / 38, ease: "none", repeat: -1, invalidateOnRefresh: true },
-        );
+        // O <dialog> só abre (showModal) depois que este efeito roda: até lá a caixa mede 0 e o
+        // tween nasceria com duração zero. Por isso a rolagem começa quando a caixa ganha altura.
+        const start = () => {
+          if (tween.current || view.clientHeight === 0 || roll.offsetHeight === 0) return;
+          // ~38 px/s: dá para ler com calma
+          tween.current = gsap.fromTo(
+            roll,
+            { y: () => view.clientHeight },
+            { y: () => -roll.offsetHeight, duration: () => dist() / 38, ease: "none", repeat: -1, invalidateOnRefresh: true },
+          );
+        };
+        const ro = new ResizeObserver(start);
+        ro.observe(view);
+        ro.observe(roll);
+        start();
         return () => {
+          ro.disconnect();
+          tween.current?.kill();
           tween.current = null;
           setAnimated(false);
         };
