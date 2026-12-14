@@ -156,7 +156,7 @@
 .cmap__key--pesquisa { border-top: 2px dotted var(--text-muted); }
 .cmap__picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .cmap__chip { display: inline-flex; align-items: center; gap: 8px; }
-.cmap__detail { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; min-height: 132px; align-content: start; }
+.cmap__detail { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; min-height: 190px; align-content: start; }
 .cmap__eyebrow { font-size: 10px; color: var(--text-muted); }
 .cmap__title { font-size: 20px; font-weight: 500; line-height: 1.2; }
 .cmap__status { justify-self: start; padding: 3px 8px; font-size: 9px; border: 1px solid currentColor; }
@@ -333,6 +333,7 @@
   .kpi__src { position: static; margin-top: 6px; }
   .hobs__side { grid-template-columns: 1fr; }
   .cmap__label { font-size: 9px; padding: 1px 3px; }
+  .cmap__detail { min-height: 212px; }
   .cmap__label:not([data-on]):not(.cmap__label--origin) { display: none; }
   .clist { display: block; margin-top: 8px; }
   .clist__item { display: grid; grid-template-columns: 12px 40px 1fr; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }

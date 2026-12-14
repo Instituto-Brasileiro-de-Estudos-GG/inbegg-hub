@@ -25,10 +25,14 @@ export function ObservatoryView() {
   const params = useSearchParams();
   const f = useObsFilters();
   const [mapState, setMapState] = useState<string | null>(params.get("estado"));
-  // país em destaque, compartilhado entre mapa e comparação (clique fixa; passar o mouse destaca)
+  // país em destaque, compartilhado entre mapa e comparação (clique fixa; passar o mouse destaca).
+  // Passar o mouse na comparação só acende o país no mapa: o cartão de detalhe não muda, senão a
+  // altura do painel do mapa variava, a comparação (logo abaixo) mexia sob o cursor e tremia.
   const [selected, setSelected] = useState<string | null>(null);
-  const [hover, setHover] = useState<string | null>(null);
-  const focus = hover ?? selected;
+  const [mapHover, setMapHover] = useState<string | null>(null);
+  const [barHover, setBarHover] = useState<string | null>(null);
+  const focus = mapHover ?? barHover ?? selected;
+  const detail = mapHover ?? selected;
   const radarRows = radar.filter((r) => f.visibleIso.has(r.iso2));
 
   const retry = () => {
@@ -77,7 +81,7 @@ export function ObservatoryView() {
               }
             />
           ) : (
-            <CorridorMap focus={focus} selected={selected} onSelect={setSelected} onHover={setHover} />
+            <CorridorMap focus={focus} detail={detail} selected={selected} onSelect={setSelected} onHover={setMapHover} />
           )}
         </section>
 
@@ -112,7 +116,7 @@ export function ObservatoryView() {
           )}
         </section>
 
-        <MarketBars focus={focus} onHover={setHover} onOpenTable={() => open("tabela")} />
+        <MarketBars focus={focus} onHover={setBarHover} onOpenTable={() => open("tabela")} />
 
         <div className="hobs__side">
           <section className="agora-card" aria-labelledby="agora-title">
