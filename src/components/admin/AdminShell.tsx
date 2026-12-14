@@ -173,7 +173,14 @@ function AdminTopbar() {
 }
 
 function Forbidden({ area }: { area?: string }) {
-  const { role, user } = useSession();
+  const { role, user, signOut } = useSession();
+  const router = useRouter();
+  const pathname = usePathname();
+  // troca de conta: sai da sessão atual e volta ao login com o destino guardado
+  const switchAccount = () => {
+    signOut();
+    router.push(`/entrar?next=${encodeURIComponent(pathname)}`);
+  };
   return (
     <main id="conteudo" tabIndex={-1} className="adm-403">
       <section className="s403" aria-labelledby="s403-t">
@@ -197,13 +204,17 @@ function Forbidden({ area }: { area?: string }) {
           </div>
         </dl>
         <div className="pdlg__actions">
-          <Link href={area ? "/admin" : "/hub/observatorio"} className="btn btn--primary">
+          <button type="button" className="btn btn--primary" onClick={switchAccount}>
+            Entrar com outra conta
+          </button>
+          <Link href={area ? "/admin" : "/hub/observatorio"} className="btn btn--outline">
             {area ? "Voltar ao painel" : "Voltar ao Hub"}
           </Link>
           <Link href="/contato" className="btn btn--outline">
             Falar com a equipe
           </Link>
         </div>
+        <p className="pdlg__note">Na demonstração, entre com admin@inbe.gg ou editor@inbe.gg para ver o painel.</p>
       </section>
     </main>
   );
