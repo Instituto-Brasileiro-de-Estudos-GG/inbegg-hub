@@ -61,6 +61,8 @@ const LABEL_POS: Record<string, "top" | "bottom" | "left" | "right"> = {
 type Props = {
   /** País em destaque (clique fixa, passar o mouse em outro painel destaca por um instante). */
   focus: string | null;
+  /** País do cartão de detalhe (clique ou mouse sobre o próprio mapa). */
+  detail: string | null;
   selected: string | null;
   onSelect: (iso2: string | null) => void;
   onHover: (iso2: string | null) => void;
@@ -72,14 +74,14 @@ type Props = {
  * o desenho é decorativo (aria-hidden) e a tabela equivalente está em "Ver como tabela".
  * Animação: só transform e opacity, com ramo de movimento reduzido (sem viagem nem pulso).
  */
-export function CorridorMap({ focus, selected, onSelect, onHover }: Props) {
+export function CorridorMap({ focus, detail, selected, onSelect, onHover }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const { visibleIso } = useObsFilters();
   const dots = useMemo(buildDotPaths, []);
   const arcs = useMemo(() => Object.fromEntries(ALL.map((c) => [c.iso2, arc(c)])), []);
   const inCut = (c: Corridor) => c.status === "pesquisa" || visibleIso.has(c.iso2);
   const shown = corridors.filter(inCut);
-  const act = ALL.find((c) => c.iso2 === focus) ?? null;
+  const act = ALL.find((c) => c.iso2 === detail) ?? null;
 
   // entrada: terra aparece, arcos surgem em sequência e um ponto viaja por cada rota uma vez
   useGSAP(
