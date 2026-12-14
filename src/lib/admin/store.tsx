@@ -18,7 +18,8 @@ export type ArticleStatus = "rascunho" | "revisao" | "agendado" | "publicado";
 export type ArticleType = "artigo" | "whitepaper" | "boletim" | "radar" | "relatorio" | "noticia";
 export type Block =
   | { id: string; kind: "h2" | "h3" | "p" | "quote"; text: string }
-  | { id: string; kind: "image"; file: string; alt: string };
+  /** src: imagem já redimensionada no navegador (data URL). No Supabase vai para o Storage (bucket "media"). */
+  | { id: string; kind: "image"; file: string; alt: string; src?: string; caption?: string; size?: string };
 export type ArticleVersion = { v: number; at: string; by: string; note: string; title: string; summary: string; blocks: Block[] };
 export type Article = {
   id: string;
@@ -88,6 +89,24 @@ export type LibItem = {
 
 export type RegItem = { id: string; title: string; law: string; country: string; theme: string; status: string; what: string; url: string; reviewed: boolean; revisedAt: string | null; published: boolean };
 
+export type UserRole = "membro" | "pesquisador" | "editor" | "admin";
+export type AdminUser = {
+  id: string;
+  name: string;
+  org: string;
+  role: UserRole;
+  login: string;
+  verification: "ok" | "orcid_pendente" | "suspensa" | "convite";
+  orcid?: string;
+  area?: string;
+  requestedAt?: string;
+  email: string;
+  suspendedUntil?: string;
+};
+export type Report = { id: string; title: string; origin: string; received: string; status: "aberta" | "analise" | "resolvida"; excerpt: string; reason: string; reporters: number; rule: string; authorId: string; decision?: string };
+export type PrivacyRequest = { id: string; holder: string; type: string; received: string; status: "aberto" | "andamento" | "concluido" | "recusado"; reply?: string; exported?: boolean };
+export type Incident = { id: string; detected: string; confirmed: string; what: string; data: string[]; holders: number; risk: boolean; deadline?: string; measures: string; at: string };
+
 export type AuditEntry = { id: string; at: string; who: string; role: string; action: string; target: string; detail?: string };
 
 export type ImportDraft = {
@@ -114,6 +133,10 @@ type DB = {
   audit: AuditEntry[];
   imp: ImportDraft | null;
   importVersion: number;
+  users: AdminUser[];
+  reports: Report[];
+  requests: PrivacyRequest[];
+  incidents: Incident[];
 };
 
 // ---------- sementes (o que já está no site) ----------
@@ -236,7 +259,47 @@ function seed(): DB {
     ],
     imp: null,
     importVersion: 3,
+    users: [
+      { id: "eder", name: "Eder Bronson", org: "InBEGG", role: "admin", login: "E-mail + 2FA", verification: "ok", email: "eder@inbe.gg" },
+      { id: "ana", name: "Ana Ribeiro", org: "Estúdio Mandacaru", role: "membro", login: "Google", verification: "ok", email: "ana@exemplo.com" },
+      { id: "rafael", name: "Rafael Moura", org: "UFRGS", role: "membro", login: "LinkedIn", verification: "orcid_pendente", orcid: "0000-0002-1825-0097", area: "Economia da cultura", requestedAt: "2026-12-12T10:00:00Z", email: "r.moura@exemplo.com" },
+      { id: "priya", name: "Priya Nair", org: "Lótus Tech Studio", role: "membro", login: "LinkedIn", verification: "ok", email: "p.nair@exemplo.com" },
+      { id: "susp", name: "Conta suspensa", org: "—", role: "membro", login: "E-mail", verification: "suspensa", email: "suspensa@exemplo.com", suspendedUntil: "2026-12-20" },
+    ],
+    reports: [
+      { id: "128", title: "Mensagem com ofensa em debate", origin: "Ágora · tópico 34", received: "2026-12-14T09:12:00Z", status: "aberta", excerpt: "[trecho ocultado até a análise]", reason: "discurso ofensivo", reporters: 2, rule: "Regras da Ágora, item 2", authorId: "susp" },
+      { id: "127", title: "Perfil falso em Conexões", origin: "Conexões", received: "2026-12-13T15:00:00Z", status: "analise", excerpt: "Perfil com nome de estúdio que não existe e fotos de banco de imagens.", reason: "perfil falso", reporters: 1, rule: "Termos de Uso, item 4", authorId: "susp" },
+      { id: "126", title: "Spam em sala ao vivo", origin: "Ágora · sala 01", received: "2026-12-02T20:00:00Z", status: "resolvida", excerpt: "Links repetidos de venda.", reason: "spam", reporters: 5, rule: "Regras da Ágora, item 4", authorId: "susp", decision: "Ocultado e autor avisado" },
+    ],
+    requests: [
+      { id: "041", holder: "r.moura@…", type: "Acesso e cópia", received: "2026-12-04", status: "aberto" },
+      { id: "040", holder: "a.ribeiro@…", type: "Correção", received: "2026-11-28", status: "concluido" },
+      { id: "039", holder: "p.nair@…", type: "Revogação de consentimento", received: "2026-11-20", status: "concluido" },
+      { id: "038", holder: "conta excluída", type: "Eliminação", received: "2026-11-12", status: "concluido" },
+    ],
+    incidents: [],
   };
+}
+
+/** Prazo LGPD (art. 19, II): 15 dias corridos a partir do recebimento. */
+export function lgpdDeadline(received: string) {
+  const d = new Date(`${received}T12:00:00-03:00`);
+  d.setDate(d.getDate() + 15);
+  return d;
+}
+export function daysLeft(d: Date, today = new Date()) {
+  return Math.ceil((d.getTime() - today.getTime()) / 86_400_000);
+}
+/** Res. CD/ANPD 15/2024: 3 dias úteis a partir da ciência (sem contar sábado e domingo). */
+export function addBusinessDays(start: Date, n: number) {
+  const d = new Date(start);
+  let left = n;
+  while (left > 0) {
+    d.setDate(d.getDate() + 1);
+    const w = d.getDay();
+    if (w !== 0 && w !== 6) left--;
+  }
+  return d;
 }
 
 // ---------- contexto ----------
@@ -250,18 +313,21 @@ type Ctx = {
   /** mudança de rascunho sem auditoria (ex.: digitar uma nota) */
   patch: (mutate: (d: DB) => DB) => void;
   reset: () => void;
+  /** o navegador recusou salvar (cota cheia): avisa para não perder trabalho */
+  storageFull: boolean;
 };
 const AdminCtx = createContext<Ctx | null>(null);
 
 export function AdminStoreProvider({ children }: { children: React.ReactNode }) {
   const [db, setDb] = useState<DB>(seed);
   const [ready, setReady] = useState(false);
+  const [storageFull, setStorageFull] = useState(false);
   const { user, role } = useSession();
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setDb(JSON.parse(raw) as DB);
+      if (raw) setDb({ ...seed(), ...(JSON.parse(raw) as Partial<DB>) });
     } catch {
       /* segue com as sementes */
     }
@@ -272,8 +338,10 @@ export function AdminStoreProvider({ children }: { children: React.ReactNode }) 
     if (!ready) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(db));
+      setStorageFull(false);
     } catch {
-      /* navegação privada */
+      // cota do navegador cheia (imagens grandes) ou navegação privada
+      setStorageFull(true);
     }
   }, [db, ready]);
 
@@ -290,7 +358,7 @@ export function AdminStoreProvider({ children }: { children: React.ReactNode }) 
 
   const patch = useCallback((mutate: (d: DB) => DB) => setDb(mutate), []);
   const reset = useCallback(() => setDb(seed()), []);
-  const value = useMemo(() => ({ db, ready, act, patch, reset }), [db, ready, act, patch, reset]);
+  const value = useMemo(() => ({ db, ready, act, patch, reset, storageFull }), [db, ready, act, patch, reset, storageFull]);
   return <AdminCtx.Provider value={value}>{children}</AdminCtx.Provider>;
 }
 

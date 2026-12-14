@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Stage3 } from "@/components/admin/Stage3";
+import { Moderation } from "@/components/admin/Moderation";
 
 export const metadata: Metadata = { title: "Moderação" };
 
 export default function Page() {
-  return <Stage3 />;
+  return <Moderation />;
 }

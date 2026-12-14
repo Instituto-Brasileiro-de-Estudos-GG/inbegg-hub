@@ -1,5 +1,5 @@
 // Barra lateral do back-office (Figma 04 · Admin). adminOnly: só o papel admin vê (SPEC §5).
-export type AdminNavItem = { href: string; label: string; crumb: string[]; adminOnly?: boolean; stage3?: boolean };
+export type AdminNavItem = { href: string; label: string; crumb: string[]; adminOnly?: boolean };
 export const adminNav: { group: string; items: AdminNavItem[] }[] = [
   { group: "Visão geral", items: [{ href: "/admin", label: "Painel", crumb: ["Painel"] }] },
   {
@@ -21,14 +21,14 @@ export const adminNav: { group: string; items: AdminNavItem[] }[] = [
   {
     group: "Comunidade",
     items: [
-      { href: "/admin/usuarios", label: "Usuários e papéis", crumb: ["Comunidade", "Usuários"], adminOnly: true, stage3: true },
-      { href: "/admin/moderacao", label: "Moderação", crumb: ["Comunidade", "Moderação"], stage3: true },
+      { href: "/admin/usuarios", label: "Usuários e papéis", crumb: ["Comunidade", "Usuários"], adminOnly: true },
+      { href: "/admin/moderacao", label: "Moderação", crumb: ["Comunidade", "Moderação"] },
     ],
   },
   {
     group: "Conformidade",
     items: [
-      { href: "/admin/privacidade", label: "Privacidade (LGPD)", crumb: ["Conformidade", "Privacidade"], adminOnly: true, stage3: true },
+      { href: "/admin/privacidade", label: "Privacidade (LGPD)", crumb: ["Conformidade", "Privacidade"], adminOnly: true },
       { href: "/admin/auditoria", label: "Auditoria", crumb: ["Conformidade", "Auditoria"], adminOnly: true },
     ],
   },

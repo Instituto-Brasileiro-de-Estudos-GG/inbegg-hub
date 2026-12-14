@@ -41,6 +41,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="adm__body">
           <AdminTopbar />
           <main id="conteudo" tabIndex={-1} className="adm__main">
+            <StorageWarning />
             {children}
           </main>
         </div>
@@ -205,5 +206,15 @@ function Forbidden({ area }: { area?: string }) {
         </div>
       </section>
     </main>
+  );
+}
+
+function StorageWarning() {
+  const { storageFull } = useAdmin();
+  if (!storageFull) return null;
+  return (
+    <p className="adm-storage" role="alert">
+      <span aria-hidden="true">⚠</span> O navegador ficou sem espaço para guardar a demonstração (imagens grandes ocupam muito). As últimas mudanças valem só até fechar a aba. Remova algumas imagens para voltar a salvar.
+    </p>
   );
 }

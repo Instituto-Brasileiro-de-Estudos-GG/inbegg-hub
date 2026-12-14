@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AdmHead, Status, type Tone } from "./ui";
-import { fmtDateTime, useAdmin } from "@/lib/admin/store";
+import { daysLeft, fmtDateTime, lgpdDeadline, useAdmin } from "@/lib/admin/store";
 import { useSession } from "@/lib/demo/session";
 
 /** Painel (Figma 21:24235): o que precisa de atenção hoje. Números contados da base. */
@@ -12,17 +12,22 @@ export function Dashboard() {
   const drafts = db.articles.filter((a) => a.status === "rascunho").length;
   const review = db.articles.filter((a) => a.status === "revisao").length;
   const toReview = db.sources.filter((s) => s.status === "revisar").length + (db.imp ? 1 : 0);
+  const openReqs = db.requests.filter((r) => r.status === "aberto" || r.status === "andamento");
+  const nextDue = openReqs.map((r) => ({ r, left: daysLeft(lgpdDeadline(r.received)) })).sort((a, b) => a.left - b.left)[0];
   const kpis = [
     { l: "Rascunhos", n: drafts, s: "Matérias", href: "/admin/materias?status=rascunho" },
     { l: "Em revisão", n: review, s: "Matérias", href: "/admin/materias?status=revisao" },
     { l: "Dados a revisar", n: toReview, s: "Importações", href: "/admin/observatorio/importar" },
-    ...(role === "admin" ? [{ l: "Pedidos LGPD", n: 1, s: "Prazo: 12 dias", href: "/admin/privacidade", alert: true }] : []),
-    { l: "Denúncias", n: 0, s: "Ágora e Conexões", href: "/admin/moderacao" },
+    ...(role === "admin" ? [{ l: "Pedidos LGPD", n: openReqs.length, s: nextDue ? `Prazo: ${nextDue.left} dias` : "Nenhum aberto", href: nextDue ? `/admin/privacidade?modal=pedido&id=${nextDue.r.id}` : "/admin/privacidade", alert: true }] : []),
+    { l: "Denúncias", n: db.reports.filter((r) => r.status !== "resolvida").length, s: "Ágora e Conexões", href: "/admin/moderacao" },
   ];
   const queue: { item: string; type: string; due: string; status: string; tone: Tone; href: string }[] = [
-    ...(role === "admin" ? [{ item: "Pedido de exportação de dados", type: "LGPD", due: "19/12", status: "Aberto", tone: "danger" as Tone, href: "/admin/privacidade" }] : []),
+    ...(role === "admin"
+      ? openReqs.map((r) => ({ item: `Pedido #${r.id} · ${r.type.toLowerCase()}`, type: "LGPD", due: lgpdDeadline(r.received).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), status: r.status === "aberto" ? "Aberto" : "Em andamento", tone: "danger" as Tone, href: `/admin/privacidade?modal=pedido&id=${r.id}` }))
+      : []),
     ...db.sources.filter((s) => s.status === "revisar" || s.status === "erro").map((s) => ({ item: `${s.provider.split(" · ")[0]} · ${s.series.toLowerCase()}`, type: s.status === "erro" ? "API" : "Importação CSV", due: "—", status: s.status === "erro" ? s.statusNote ?? "Erro" : "Revisar", tone: (s.status === "erro" ? "danger" : "warn") as Tone, href: s.status === "erro" ? `/admin/observatorio/fontes?modal=fonte&id=${s.id}` : "/admin/observatorio/importar" })),
     ...db.articles.filter((a) => a.status === "revisao").map((a) => ({ item: a.title, type: "Matéria", due: "—", status: "Em revisão", tone: "info" as Tone, href: `/admin/materias/editar?id=${a.id}` })),
+    ...db.users.filter((u) => u.verification === "orcid_pendente").map((u) => ({ item: `Pedido de pesquisador · ${u.name}`, type: "Usuários", due: "—", status: "Pendente", tone: "warn" as Tone, href: `/admin/usuarios?modal=pesquisador&id=${u.id}` })),
     ...db.library.filter((l) => l.status === "revisao").map((l) => ({ item: l.title, type: "Biblioteca", due: "—", status: "Pendente", tone: "warn" as Tone, href: `/admin/biblioteca?modal=sugestao&id=${l.id}` })),
   ];
   return (

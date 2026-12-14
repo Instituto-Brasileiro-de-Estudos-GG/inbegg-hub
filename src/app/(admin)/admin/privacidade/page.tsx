@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Stage3 } from "@/components/admin/Stage3";
+import { Privacy } from "@/components/admin/Privacy";
 
 export const metadata: Metadata = { title: "Privacidade (LGPD)" };
 
 export default function Page() {
-  return <Stage3 />;
+  return <Privacy />;
 }

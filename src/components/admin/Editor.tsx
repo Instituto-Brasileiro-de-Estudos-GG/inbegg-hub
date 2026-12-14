@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Dialog, useDialogClose, useDialogUrl } from "@/components/ui/Dialog";
 import { Status, useDone } from "./ui";
+import { IMAGE_MAX_MB, prepareImage } from "@/lib/admin/image";
 import { articleTone, statusText } from "./Articles";
 import {
   articleChecklist,
@@ -57,8 +58,39 @@ function EditorBody({ stored }: { stored: Article }) {
 
   const set = <K extends keyof Article>(k: K, v: Article[K]) => setA((p) => ({ ...p, [k]: v }));
   const setBlock = (bid: string, patch: Partial<Block>) => setA((p) => ({ ...p, blocks: p.blocks.map((b) => (b.id === bid ? ({ ...b, ...patch } as Block) : b)) }));
-  const addBlock = (kind: Block["kind"]) => {
-    const b: Block = kind === "image" ? { id: newId(), kind, file: "nova-imagem.png", alt: "" } : { id: newId(), kind, text: "" };
+  const [imgErr, setImgErr] = useState<string | null>(null);
+  const [busyImg, setBusyImg] = useState(false);
+  const [over, setOver] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const replaceFor = useRef<string | null>(null);
+
+  /** Imagem: escolhe o arquivo, reduz no navegador e entra como bloco com alt obrigatório. */
+  const onImageFile = async (file: File | undefined) => {
+    if (!file) return;
+    setImgErr(null);
+    setBusyImg(true);
+    try {
+      const img = await prepareImage(file);
+      const target = replaceFor.current;
+      if (target) {
+        setBlock(target, { file: img.file, src: img.src, size: img.size } as Partial<Block>);
+        requestAnimationFrame(() => document.getElementById(`b-${target}`)?.focus());
+      } else addBlock("image", img);
+    } catch (e) {
+      setImgErr((e as Error).message);
+    } finally {
+      setBusyImg(false);
+      replaceFor.current = null;
+      if (fileInput.current) fileInput.current.value = "";
+    }
+  };
+  const pickImage = (replace?: string) => {
+    replaceFor.current = replace ?? null;
+    fileInput.current?.click();
+  };
+
+  const addBlock = (kind: Block["kind"], img?: { src: string; file: string; size: string }) => {
+    const b: Block = kind === "image" ? { id: newId(), kind, file: img?.file ?? "imagem", alt: "", src: img?.src, size: img?.size, caption: "" } : { id: newId(), kind, text: "" };
     setA((p) => {
       const at = last.current ? p.blocks.findIndex((x) => x.id === last.current!.id) + 1 : p.blocks.length;
       const blocks = [...p.blocks];
@@ -149,16 +181,64 @@ function EditorBody({ stored }: { stored: Article }) {
             <button type="button" className="ed__tool" onClick={() => addBlock("quote")}>
               Citação
             </button>
-            <button type="button" className="ed__tool" onClick={() => addBlock("image")}>
-              Imagem
+            <button type="button" className="ed__tool ed__tool--img" onClick={() => pickImage()} aria-describedby="ed-img-help" disabled={busyImg}>
+              {busyImg ? "Enviando…" : "+ Imagem"}
             </button>
           </div>
-          <div id="ed-blocks" className="ed__blocks">
+          <p id="ed-img-help" className="ed__help">
+            Para pôr uma imagem: clique onde ela deve entrar no texto, depois em <strong>+ Imagem</strong>, e escolha o arquivo (JPG, PNG, WebP ou GIF, até {IMAGE_MAX_MB} MB). Também dá para
+            arrastar a imagem para dentro do texto. Em seguida, descreva a imagem no campo de texto alternativo.
+          </p>
+          <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => onImageFile(e.target.files?.[0])} />
+          {imgErr && (
+            <p className="field__error ed__imgerr" role="alert">
+              <span aria-hidden="true">⚠</span> {imgErr}
+            </p>
+          )}
+          <div
+            id="ed-blocks"
+            className={`ed__blocks ${over ? "is-over" : ""}`}
+            onDragOver={(e) => {
+              if (e.dataTransfer.types.includes("Files")) {
+                e.preventDefault();
+                setOver(true);
+              }
+            }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => {
+              const f = e.dataTransfer.files[0];
+              if (!f) return;
+              e.preventDefault();
+              setOver(false);
+              void onImageFile(f);
+            }}
+          >
             {a.blocks.map((b, i) => (
               <div key={b.id} className={`ed-block ed-block--${b.kind}`}>
                 {b.kind === "image" ? (
-                  <div className={`ed-img ${imgsBad.has(b.id) ? "ed-img--bad" : ""}`}>
-                    <p className="ed-img__file">{b.file}</p>
+                  <figure className={`ed-img ${imgsBad.has(b.id) ? "ed-img--bad" : ""}`}>
+                    <div className="ed-img__media">
+                      {b.src ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={b.src} alt="" className="ed-img__pic" />
+                      ) : (
+                        <button type="button" className="ed-img__empty" onClick={() => pickImage(b.id)}>
+                          <span aria-hidden="true">⇪</span> Escolher arquivo
+                          <span className="sr-only"> para a imagem {i + 1}</span>
+                        </button>
+                      )}
+                      <div className="ed-img__meta">
+                        <p className="ed-img__file">
+                          {b.file}
+                          {b.size ? ` · ${b.size}` : b.src ? "" : " · sem arquivo"}
+                        </p>
+                        {b.src && (
+                          <button type="button" className="ed-img__swap" onClick={() => pickImage(b.id)}>
+                            Trocar imagem<span className="sr-only"> {i + 1}</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
                     <label htmlFor={`b-${b.id}`} className="mono field__label">
                       Texto alternativo (obrigatório)
                     </label>
@@ -175,7 +255,12 @@ function EditorBody({ stored }: { stored: Article }) {
                         <span aria-hidden="true">⚠</span> Falta o texto alternativo da imagem. A publicação fica bloqueada até preencher.
                       </p>
                     )}
-                  </div>
+                    <p className="field__hint">Diga o que a imagem mostra e o que o leitor precisa entender dela, como num telefonema. Ex.: “Gráfico de barras: custos em dólar sobem 40% entre 2022 e 2025”.</p>
+                    <label htmlFor={`c-${b.id}`} className="mono field__label">
+                      Legenda e crédito (opcional)
+                    </label>
+                    <input id={`c-${b.id}`} value={b.caption ?? ""} placeholder="Ex.: Custos dolarizados por etapa. Fonte: Abragames, 2023." onChange={(e) => setBlock(b.id, { caption: e.target.value } as Partial<Block>)} />
+                  </figure>
                 ) : (
                   <textarea
                     id={`b-${b.id}`}
@@ -231,9 +316,14 @@ function EditorBody({ stored }: { stored: Article }) {
             <button type="button" onClick={saveDraft} disabled={!dirty}>
               Salvar rascunho
             </button>
-            <Link href={`/publicacoes/${a.slug}`} target="_blank" rel="noopener" prefetch={false}>
-              Ver prévia ↗<span className="sr-only"> (abre em nova aba)</span>
-            </Link>
+            <button type="button" onClick={() => open("previa")} aria-haspopup="dialog">
+              Ver prévia
+            </button>
+            {stored.status === "publicado" && (
+              <Link href={`/publicacoes/${a.slug}`} target="_blank" rel="noopener" prefetch={false}>
+                Ver no site ↗<span className="sr-only"> (abre em nova aba)</span>
+              </Link>
+            )}
           </div>
         </section>
 
@@ -326,6 +416,9 @@ function EditorBody({ stored }: { stored: Article }) {
 
       <Dialog name="publicar" labelledBy="a02-t" className="dialog--sm">
         <PublishDialog article={a} />
+      </Dialog>
+      <Dialog name="previa" labelledBy="prev-title" className="dialog--preview">
+        <Preview article={a} />
       </Dialog>
       <Dialog name="versoes" variant="drawer" labelledBy="a03-t">
         <Versions article={stored} />
@@ -521,5 +614,80 @@ function Versions({ article }: { article: Article }) {
         </>
       )}
     </div>
+  );
+}
+
+/** Markdown mínimo do editor: **negrito**, _itálico_ e [texto](https://…), sem HTML cru. */
+function Inline({ text }: { text: string }) {
+  const out: React.ReactNode[] = [];
+  const re = /\*\*([^*]+)\*\*|_([^_]+)_|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1]) out.push(<strong key={k++}>{m[1]}</strong>);
+    else if (m[2]) out.push(<em key={k++}>{m[2]}</em>);
+    else
+      out.push(
+        <a key={k++} href={m[4]} target="_blank" rel="noopener noreferrer">
+          {m[3]}
+        </a>,
+      );
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+/** Prévia da matéria como o leitor vai ver (com as imagens enviadas). */
+function Preview({ article }: { article: Article }) {
+  const close = useDialogClose();
+  return (
+    <article className="pv">
+      <p className="mono pdlg__eyebrow">Prévia · {typeLabel[article.type]} · não publicada</p>
+      <h2 id="prev-title" className="display pv__title">
+        {article.title}
+      </h2>
+      {article.summary && <p className="pv__lead">{article.summary}</p>}
+      <div className="pv__body">
+        {article.blocks.map((b) => {
+          if (b.kind === "image")
+            return (
+              <figure key={b.id} className="pv__fig">
+                {b.src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={b.src} alt={b.alt} />
+                ) : (
+                  <div className="pv__noimg" role="img" aria-label={b.alt || "Imagem sem arquivo"}>
+                    {b.file} · sem arquivo
+                  </div>
+                )}
+                {b.caption && <figcaption className="mono">{b.caption}</figcaption>}
+              </figure>
+            );
+          if (b.kind === "h2") return <h3 key={b.id} className="pv__h2">{b.text}</h3>;
+          if (b.kind === "h3") return <h4 key={b.id} className="pv__h3">{b.text}</h4>;
+          if (b.kind === "quote")
+            return (
+              <blockquote key={b.id} className="pv__quote">
+                <p>
+                  <Inline text={b.text} />
+                </p>
+              </blockquote>
+            );
+          return b.text ? (
+            <p key={b.id}>
+              <Inline text={b.text} />
+            </p>
+          ) : null;
+        })}
+      </div>
+      <div className="pdlg__actions">
+        <button type="button" className="btn btn--outline" onClick={close}>
+          Voltar ao editor
+        </button>
+      </div>
+    </article>
   );
 }
