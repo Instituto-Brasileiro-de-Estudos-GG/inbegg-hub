@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { corridors, indicators, indicatorValue, marketComparison, radar, radarStatusLabel, library, agoraLive } from "@/lib/observatorio/data";
-import { gsap, useGSAP, MQ } from "@/lib/motion/gsap";
+import { radar, radarStatusLabel, library, agoraLive } from "@/lib/observatorio/data";
 import { useDialogUrl } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/Toasts";
 import { EmptyState, ErrorState, Skeleton } from "../States";
+import { MarketBars } from "./MarketBars";
 import { KpiCards } from "./KpiCards";
 import { CorridorMap } from "./CorridorMap";
 import { IllustrativeBadge } from "./Badge";
@@ -20,30 +20,16 @@ import { useObsFilters } from "./useFilters";
  * ?estado=carregando|erro mostra S02/S03 no mapa (útil na apresentação; os dados ainda são locais).
  */
 export function ObservatoryView() {
-  const root = useRef<HTMLDivElement>(null);
   const { open } = useDialogUrl();
   const toast = useToast();
   const params = useSearchParams();
   const f = useObsFilters();
   const [mapState, setMapState] = useState<string | null>(params.get("estado"));
-  const ind = indicators.find((i) => i.id === f.ind)!;
-
-  const rows = f.visible
-    .map((c) => ({ ...c, value: indicatorValue(f.ind, c.iso2, f.ano) }))
-    .sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
+  // país em destaque, compartilhado entre mapa e comparação (clique fixa; passar o mouse destaca)
+  const [selected, setSelected] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const focus = hover ?? selected;
   const radarRows = radar.filter((r) => f.visibleIso.has(r.iso2));
-  const corridorRows = corridors.filter((c) => f.visibleIso.has(c.iso2));
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MQ.motion, () => {
-        gsap.from(".mbars__fill", { scaleX: 0, transformOrigin: "left", duration: 0.35, stagger: 0.04, ease: "power3.out", delay: 0.1 });
-      });
-      return () => mm.revert();
-    },
-    { scope: root, dependencies: [f.ind, f.ano, f.visible.length], revertOnUpdate: true },
-  );
 
   const retry = () => {
     setMapState("carregando");
@@ -54,7 +40,7 @@ export function ObservatoryView() {
   };
 
   return (
-    <div ref={root} className="hub-page hobs">
+    <div className="hub-page hobs">
       <div className="hobs__head">
         <div>
           <h1 className="display hub-page__title" tabIndex={-1}>
@@ -73,9 +59,6 @@ export function ObservatoryView() {
             <h2 id="map-title" className="mono panel__title">
               Mapa de corredores
             </h2>
-            <span className="mono panel__hint" aria-hidden="true">
-              Passe o mouse nos nós
-            </span>
             <button type="button" className="link-mono panel__action" onClick={() => open("tabela")} aria-haspopup="dialog">
               Ver como tabela
             </button>
@@ -94,22 +77,7 @@ export function ObservatoryView() {
               }
             />
           ) : (
-            <>
-              <CorridorMap />
-              <ul className="clist">
-                {corridorRows.map((c) => (
-                  <li key={c.code} className="clist__item">
-                    <span className={`hub-nav__sq tone-bg--${c.tone}`} aria-hidden="true" />
-                    <span className="mono clist__code">{c.code}</span>
-                    <span>
-                      <span className="clist__country">{c.country}</span>
-                      <span className="clist__note">{c.note}</span>
-                    </span>
-                  </li>
-                ))}
-                {corridorRows.length === 0 && <li className="clist__empty">Nenhum corredor neste recorte.</li>}
-              </ul>
-            </>
+            <CorridorMap focus={focus} selected={selected} onSelect={setSelected} onHover={setHover} />
           )}
         </section>
 
@@ -144,45 +112,7 @@ export function ObservatoryView() {
           )}
         </section>
 
-        <section className="panel hobs__bars" aria-labelledby="bars-title">
-          <div className="panel__head">
-            <h2 id="bars-title" className="mono panel__title">
-              {marketComparison.title} · {ind.label} · {f.ano}
-            </h2>
-            {marketComparison.illustrative && <IllustrativeBadge />}
-            <button type="button" className="link-mono panel__action" onClick={() => open("tabela")} aria-haspopup="dialog">
-              Ver como tabela
-            </button>
-          </div>
-          {rows.length ? (
-            <ul className="mbars" aria-label={`${ind.label}, ${f.ano}, ${marketComparison.unit}`}>
-              {rows.map((r) => (
-                <li key={r.iso2} className="mbars__row">
-                  <span className="mono mbars__iso">
-                    <abbr title={r.name}>{r.iso2}</abbr>
-                  </span>
-                  <span className="mbars__track" aria-hidden="true">
-                    <span className={`mbars__fill tone-bg--${r.tone}`} style={{ transform: `scaleX(${(r.value ?? 0) / 100})` }} />
-                  </span>
-                  <span className="mono mbars__val">
-                    {r.value ?? "—"}
-                    <span className="sr-only">{r.value === null ? " sem dado" : " de 100"}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState
-              title="Nenhum mercado neste recorte"
-              text="Ative BRICS+, Sul Global ou Norte Global, ou escolha outros países."
-              action={
-                <button type="button" className="btn btn--outline" onClick={f.reset}>
-                  Limpar filtros
-                </button>
-              }
-            />
-          )}
-        </section>
+        <MarketBars focus={focus} onHover={setHover} onOpenTable={() => open("tabela")} />
 
         <div className="hobs__side">
           <section className="agora-card" aria-labelledby="agora-title">
