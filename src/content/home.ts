@@ -175,5 +175,6 @@ export const footer = {
     { label: "Privacidade", href: "/privacidade" },
     { label: "Termos de uso", href: "/termos" },
     { label: "Acessibilidade", href: "/acessibilidade" },
+    { label: "Preferências de cookies", href: "?modal=cookies" },
   ],
 };

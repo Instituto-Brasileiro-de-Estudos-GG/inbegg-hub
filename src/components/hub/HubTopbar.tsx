@@ -53,9 +53,9 @@ export function HubTopbar() {
       {ready && isMember ? (
         <AccountMenu />
       ) : (
-        <button type="button" className="btn btn--primary hub-top__login" onClick={() => open("entrar")} aria-haspopup="dialog">
+        <Link href={`/entrar?next=${encodeURIComponent(pathname)}`} className="btn btn--primary hub-top__login">
           Entrar <span className="btn__arrow" aria-hidden="true">↗</span>
-        </button>
+        </Link>
       )}
     </header>
   );

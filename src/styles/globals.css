@@ -133,6 +133,10 @@ ol {
   border-color: var(--accent);
   color: var(--on-accent);
 }
+.btn--outline {
+  background: transparent;
+  color: var(--text);
+}
 .btn--outline:hover {
   background: var(--text);
   color: var(--text-inverse);

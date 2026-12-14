@@ -42,7 +42,7 @@ export function SiteFooter() {
           <ul className="site-footer__legal">
             {f.legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="mono">
+                <Link href={l.href} className="mono" scroll={l.href.startsWith("?") ? false : undefined}>
                   {l.label}
                 </Link>
               </li>

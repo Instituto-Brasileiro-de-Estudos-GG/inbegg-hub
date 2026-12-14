@@ -1,0 +1,42 @@
+/* Banner de cookies (Figma 21:20856) e preferências (21:20866). */
+.cookies {
+  position: fixed; z-index: 60; left: 64px; right: 64px; bottom: 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center;
+  padding: 20px 24px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: 6px 6px 0 var(--text);
+}
+.cookies__eyebrow { font-size: 10px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+.cookies__text p:not(.cookies__eyebrow) { max-width: 720px; font-size: 15px; line-height: 1.5; }
+.cookies__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.cookies__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; min-width: 520px; }
+.cookies__actions .btn { justify-content: center; }
+.cookies__custom { grid-column: 2; justify-self: end; min-height: 44px; padding: 0 4px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+
+.ckp__list { margin-top: 20px; border-top: 1px solid var(--line); }
+.ckp__row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.ckp__title { font-size: 16px; font-weight: 500; cursor: pointer; }
+.ckp__text { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.ckp__switch {
+  appearance: none; position: relative; width: 48px; height: 28px; margin: 0;
+  border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer;
+}
+.ckp__switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: var(--text); transition: transform var(--dur-fast) var(--ease-out); }
+.ckp__switch:checked { background: var(--accent); border-color: var(--accent); }
+.ckp__switch:checked::before { transform: translateX(20px); background: var(--on-accent); }
+.ckp__switch:disabled { cursor: not-allowed; background: var(--text-muted); border-color: var(--text-muted); }
+.ckp__switch:disabled::before { transform: translateX(20px); background: var(--surface); }
+.ckp__switch:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.ckp__actions { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ckp__actions .btn { justify-content: center; }
+
+@media (max-width: 1023px) {
+  .cookies { left: 12px; right: 12px; bottom: 12px; grid-template-columns: 1fr; }
+  .cookies__actions { min-width: 0; }
+}
+@media (max-width: 479px) {
+  .cookies__actions, .ckp__actions { grid-template-columns: 1fr; }
+  .cookies__custom { grid-column: 1; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .ckp__switch::before { transition: none; } }

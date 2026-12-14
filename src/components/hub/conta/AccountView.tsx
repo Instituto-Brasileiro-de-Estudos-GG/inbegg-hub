@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { z } from "zod";
-import { demoUser, roleLabel, useSession } from "@/lib/demo/session";
+import { roleLabel, useSession } from "@/lib/demo/session";
 import { ErrorSummary, Field, useZodForm } from "@/components/ui/form";
 import { useToast } from "@/components/ui/Toasts";
 import { PageHead } from "../PageHead";
@@ -19,7 +19,7 @@ const TIPOS = ["Estúdio", "Fundo", "Governo", "Pesquisa", "Outro"];
 
 /** Hub · Minha conta (Figma 75:33703). Demonstração: nada é gravado. */
 export function AccountView() {
-  const { role } = useSession();
+  const { role, mfa, user: demoUser } = useSession();
   const toast = useToast();
   const f = useZodForm(schema, { nome: demoUser.name, org: demoUser.org, tipo: "Pesquisa", sobre: "", visivel: "eu" as const });
   const [notes, setNotes] = useState({ conexoes: true, lembretes: true, newsletter: false });
@@ -129,7 +129,7 @@ export function AccountView() {
               </div>
               <div>
                 <dt className="mono">Verificação em 2 etapas</dt>
-                <dd>Desativada · obrigatória para editor e admin</dd>
+                <dd>{mfa ? "Ativada neste navegador" : "Desativada"} · obrigatória para editor e admin</dd>
               </div>
               <div>
                 <dt className="mono">Login social</dt>
@@ -137,9 +137,9 @@ export function AccountView() {
               </div>
             </dl>
             <div className="pdlg__actions acc-act">
-              <button type="button" className="btn btn--primary" onClick={() => demo("Ativar 2FA")}>
-                Ativar 2FA
-              </button>
+              <Link href="/hub/conta/2fa" className="btn btn--primary">
+                {mfa ? "Reconfigurar 2FA" : "Ativar 2FA"}
+              </Link>
               <button type="button" className="btn btn--outline" onClick={() => demo("Trocar senha")}>
                 Trocar senha
               </button>

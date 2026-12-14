@@ -3,7 +3,9 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "@fontsource/big-shoulders-display/latin-900";
 import "@/styles/globals.css";
+import { Suspense } from "react";
 import { themeScript } from "@/lib/theme-script";
+import { CookieConsent } from "@/components/ui/CookieConsent";
 
 export const metadata: Metadata = {
   title: {
@@ -32,6 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
         {children}
+        <Suspense>
+          <CookieConsent />
+        </Suspense>
       </body>
     </html>
   );

@@ -750,3 +750,14 @@ button.chip { font-family: var(--font-mono); font-weight: 500; text-transform: u
   .dialog--manifesto .dialog__panel { padding: 24px 20px; }
   .manifesto__roll { font-size: 18px; }
 }
+
+/* ================= 500 (Figma 75:39099) ================= */
+.err500__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: start; }
+.err500__eyebrow { font-size: 12px; text-transform: uppercase; color: var(--down); }
+.err500__title { outline: none; font-size: clamp(88px, 15vw, 220px); line-height: 0.85; }
+.err500__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.err500__status { margin-top: 40px; }
+.err500__status div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.err500__status dt { font-size: 10px; text-transform: uppercase; color: var(--text-muted); }
+.err500__hint { color: var(--text-muted); }
+@media (max-width: 900px) { .err500__grid { grid-template-columns: 1fr; gap: 32px; } }

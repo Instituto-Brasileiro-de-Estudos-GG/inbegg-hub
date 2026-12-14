@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Popover } from "@/components/ui/Popover";
 import { useDialogUrl } from "@/components/ui/Dialog";
-import { demoUser, roleLabel, useSession } from "@/lib/demo/session";
+import { roleLabel, useSession } from "@/lib/demo/session";
 
 // Notificações de exemplo (modo demonstração), Figma P02 75:32956.
 const NOTES = [
@@ -16,7 +16,7 @@ const NOTES = [
 
 /** P02 Notificações e P03 Menu da conta (popovers ancorados na topbar). */
 export function AccountMenu() {
-  const { role, setRole } = useSession();
+  const { role, signOut, user: demoUser } = useSession();
   const { open } = useDialogUrl();
   const [unread, setUnread] = useState(3);
 
@@ -138,7 +138,7 @@ export function AccountMenu() {
                   type="button"
                   className="btn btn--outline"
                   onClick={() => {
-                    setRole("visitante");
+                    signOut();
                     close();
                   }}
                 >
