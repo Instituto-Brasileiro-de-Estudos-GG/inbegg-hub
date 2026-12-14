@@ -233,3 +233,7 @@
 .mod__meta { display: grid; gap: 4px; font-size: 14px; color: var(--text-muted); }
 .adm-form > .btn { justify-content: center; min-height: 48px; }
 .pdlg__info--warn { border-left: 4px solid var(--down); }
+.adm-actions { width: 56px; text-align: right; }
+.adm-del { display: inline-grid; place-items: center; width: 40px; height: 40px; background: transparent; color: var(--text-muted); border: 1px solid transparent; cursor: pointer; }
+.adm-del:hover, .adm-del:focus-visible { color: var(--down); border-color: var(--down); }
+.btn--danger:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -55,6 +55,9 @@ export function Articles() {
               <th scope="col">Idiomas</th>
               <th scope="col">Atualizado</th>
               <th scope="col">Status</th>
+              <th scope="col">
+                <span className="sr-only">Ações</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -72,11 +75,22 @@ export function Articles() {
                 <td>
                   <Status tone={tone[a.status]}>{statusText(a)}</Status>
                 </td>
+                <td className="adm-actions">
+                  <button type="button" className="adm-del" onClick={() => open("excluir", { id: a.id })} aria-haspopup="dialog" title="Excluir matéria">
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                      <path d="M3 4h10M6.5 4V2.5h3V4M4.5 4l.6 9.5h5.8l.6-9.5M7 6.5v5M9 6.5v5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                    </svg>
+                    <span className="sr-only">Excluir {a.title}</span>
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <Dialog name="excluir" alert labelledBy="del-t" describedBy="del-d" initialFocus=".del-safe" className="dialog--sm">
+        <DeleteArticle />
+      </Dialog>
       <Dialog name="nova-materia" labelledBy="a01-t" className="dialog--sm">
         <NewArticle />
       </Dialog>
@@ -165,5 +179,65 @@ function NewArticle() {
         </button>
       </div>
     </form>
+  );
+}
+
+/** Excluir matéria (alertdialog, foco em Cancelar). Publicada sai do site; a exclusão fica na auditoria. */
+function DeleteArticle() {
+  const id = useSearchParams().get("id");
+  const { db, act } = useAdmin();
+  const close = useDialogClose();
+  const done = useDone();
+  const a = db.articles.find((x) => x.id === id);
+  const [typed, setTyped] = useState("");
+  if (!a)
+    return (
+      <div className="pdlg">
+        <h2 id="del-t" className="display pdlg__title">
+          Matéria não encontrada
+        </h2>
+        <p id="del-d" className="pdlg__text">
+          Ela pode já ter sido excluída.
+        </p>
+        <button type="button" className="btn btn--outline del-safe" onClick={close}>
+          Fechar
+        </button>
+      </div>
+    );
+  const published = a.status === "publicado" || a.status === "agendado";
+  const ok = !published || typed.trim().toLowerCase() === "excluir";
+  const confirm = () => {
+    if (!ok) return;
+    act("Excluiu matéria", a.title, (d) => ({ ...d, articles: d.articles.filter((x) => x.id !== a.id) }), `status ${statusLabel[a.status].toLowerCase()}; ${a.versions.length} versões`);
+    done("Matéria excluída", "A exclusão ficou registrada na auditoria.");
+    close();
+  };
+  return (
+    <div className="pdlg">
+      <p className="mono pdlg__eyebrow pdlg__eyebrow--danger">Ação permanente</p>
+      <h2 id="del-t" className="display pdlg__title">
+        Excluir matéria?
+      </h2>
+      <p className="pdlg__info">{a.title}</p>
+      <p id="del-d" className="pdlg__text">
+        {published
+          ? `Ela está ${a.status === "publicado" ? "publicada" : "agendada"}: sai do site e o endereço /publicacoes/${a.slug} passa a dar 404. O texto e as ${a.versions.length} versões são apagados e não dá para desfazer.`
+          : `A matéria e as ${a.versions.length} versões são apagadas e não dá para desfazer.`}
+      </p>
+      {published && (
+        <label className="field">
+          <span className="mono field__label">Para confirmar, digite excluir</span>
+          <input className="field__input" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" spellCheck={false} />
+        </label>
+      )}
+      <div className="pdlg__actions">
+        <button type="button" className="btn btn--outline del-safe" onClick={close}>
+          Cancelar
+        </button>
+        <button type="button" className="btn btn--danger" onClick={confirm} disabled={!ok}>
+          Excluir matéria
+        </button>
+      </div>
+    </div>
   );
 }
