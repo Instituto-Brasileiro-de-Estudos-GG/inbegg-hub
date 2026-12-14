@@ -79,7 +79,7 @@ export function LoginForm() {
         Ainda não tem conta? <TextLink href={`/cadastro?next=${encodeURIComponent(next)}`}>Criar conta</TextLink>
       </p>
       <p className="auth-note">Ao entrar com Google ou LinkedIn, recebemos só nome, e-mail e foto. Nada é publicado na sua conta.</p>
-      <DemoNote>qualquer e-mail e uma senha com 10 caracteres ou mais entram como membro. Use editor@inbe.gg para ver o fluxo de editor com 2FA.</DemoNote>
+      <DemoNote>qualquer e-mail e uma senha com 10 caracteres ou mais entram como membro. Use editor@inbe.gg ou admin@inbe.gg para ver o back-office com 2FA.</DemoNote>
     </div>
   );
 }
