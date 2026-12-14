@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Popover } from "@/components/ui/Popover";
 import { useDialogUrl } from "@/components/ui/Dialog";
-import { roleLabel, useSession } from "@/lib/demo/session";
+import { isStaff, roleLabel, useSession } from "@/lib/demo/session";
 
 // Notificações de exemplo (modo demonstração), Figma P02 75:32956.
 const NOTES = [
@@ -125,7 +125,7 @@ export function AccountMenu() {
                   </button>
                 </li>
               )}
-              {role === "editor" && (
+              {isStaff(role) && (
                 <li role="none">
                   <Link role="menuitem" href="/admin" className="pop-menu__item" onClick={close}>
                     Admin <span className="mono">Só editor e admin</span>

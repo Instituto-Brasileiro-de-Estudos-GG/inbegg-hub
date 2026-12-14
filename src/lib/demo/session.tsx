@@ -7,14 +7,18 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
  * para mostrar as telas de membro antes do Supabase (etapa 2). Nada sai do navegador.
  * Quando o Auth entrar, este contexto passa a ler a sessão real (auth.getUser + user_roles).
  */
-export type Role = "visitante" | "membro" | "pesquisador" | "editor";
+export type Role = "visitante" | "membro" | "pesquisador" | "editor" | "admin";
 
 export const roleLabel: Record<Role, string> = {
   visitante: "Visitante",
   membro: "Membro",
   pesquisador: "Pesquisador",
   editor: "Editor",
+  admin: "Admin",
 };
+
+/** editor e admin abrem o /admin (com 2FA); só admin vê Usuários, Privacidade e Auditoria. */
+export const isStaff = (r: Role) => r === "editor" || r === "admin";
 
 export const demoUser = { name: "Eder Bronson", initials: "EB", org: "InBEGG", email: "eder@inbe.gg" };
 

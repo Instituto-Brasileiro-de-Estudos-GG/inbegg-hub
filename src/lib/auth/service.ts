@@ -18,7 +18,7 @@ export type AuthErrorCode =
 
 export type Result<T = void> = { ok: true; data: T } | { ok: false; code: AuthErrorCode; message: string };
 
-export type DemoRole = "membro" | "pesquisador" | "editor";
+export type DemoRole = "membro" | "pesquisador" | "editor" | "admin";
 export type SignInOutcome = { role: DemoRole; needsMfa: boolean; needsVerification: boolean };
 
 export const POLICY_VERSION = "0.1 · 07/12/2026";
@@ -83,8 +83,8 @@ export const demoAuth: AuthService = {
       return { ok: false, code: "invalid_credentials", message: "Confira o e-mail e a senha. Depois de 5 tentativas, o acesso fica pausado por 15 min." };
     }
     store.set(LOCK_KEY, { n: 0 });
-    const editor = /^(editor|admin)@/i.test(email);
-    return { ok: true, data: { role: editor ? "editor" : "membro", needsMfa: editor, needsVerification: false } };
+    const staff = /^admin@/i.test(email) ? "admin" : /^editor@/i.test(email) ? "editor" : null;
+    return { ok: true, data: { role: staff ?? "membro", needsMfa: !!staff, needsVerification: false } };
   },
   async signInWithProvider() {
     await wait(700);

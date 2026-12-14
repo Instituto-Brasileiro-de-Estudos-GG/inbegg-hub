@@ -32,7 +32,7 @@ export function AgoraView() {
 
   const newDebate = () =>
     run(() => {
-      if (role === "pesquisador" || role === "editor") open("novo-debate");
+      if (role === "pesquisador" || role === "editor" || role === "admin") open("novo-debate");
       else {
         toast({ kind: "info", title: "Só pesquisadores associados", text: "Peça a verificação com ORCID ou Lattes para abrir debates." });
         open("verificacao");
