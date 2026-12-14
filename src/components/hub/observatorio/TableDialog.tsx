@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
-import { corridors, indicators, indicatorValue, marketComparison, sources } from "@/lib/observatorio/data";
+import { corridors, corridorStatusLabel, researchOnly, indicators, indicatorValue, marketComparison, sources } from "@/lib/observatorio/data";
 import { useObsFilters } from "./useFilters";
 import { IllustrativeBadge } from "./Badge";
 
@@ -21,8 +21,8 @@ function TableBody() {
   const [copied, setCopied] = useState("");
   const f = useObsFilters();
   const ind = indicators.find((i) => i.id === f.ind)!;
-  const header = ["Corredor", "País", "Jogadores (mi)", "Receita (US$ bi)", "Fonte", "Atualizado"];
-  const rows = corridors.filter((c) => f.visibleIso.has(c.iso2)).map((c) => [c.corridor, c.country, "—", "—", sources[c.source].name, "—"]);
+  const header = ["Corredor", "País", "Situação", "Jogadores (mi)", "Receita (US$ bi)", "Fonte", "Atualizado"];
+  const rows = [...corridors.filter((c) => f.visibleIso.has(c.iso2)), researchOnly].map((c) => [c.corridor, c.country, corridorStatusLabel[c.status], "—", "—", sources[c.source].name, "—"]);
 
   const download = () => {
     const comp = [[], ["País", `${ind.label} ${f.ano} (índice ilustrativo 0–100)`], ...f.visible.map((c) => [c.name, String(indicatorValue(f.ind, c.iso2, f.ano) ?? "—")])];

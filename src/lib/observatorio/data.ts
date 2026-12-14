@@ -73,27 +73,66 @@ export const kpis: Kpi[] = [
   { id: "azul", label: "Receita externa no azul", value: "25% vs 7%", sub: "exterior vs só Brasil", source: "abragames", illustrative: false },
 ];
 
+export type CorridorStatus = "prioritario" | "missao_2028" | "pesquisa";
+export const corridorStatusLabel: Record<CorridorStatus, string> = {
+  prioritario: "Corredor prioritário",
+  missao_2028: "Missões a partir de 2028",
+  pesquisa: "Só pesquisa",
+};
+
 export type Corridor = {
   code: string; // aeroporto de referência, como no Figma
+  city: string;
   country: string;
   iso2: string;
   corridor: string;
   note: string;
-  tone: "Green" | "Yellow" | "Red" | "Saffron" | "Blue";
-  x: number; // posição no mapa (coordenadas do painel 650 × 380)
-  y: number;
+  /** Por que o corredor foi escolhido (TCC, seção "Corredores prioritários"). */
+  why: string;
+  status: CorridorStatus;
+  tone: "Green" | "Yellow" | "Red" | "Saffron" | "Blue" | "Muted";
+  /** Letra do país no mapa pontilhado (worldDots.ts). */
+  dot: string;
+  lon: number;
+  lat: number;
   source: keyof typeof sources;
 };
 
 // Recorte BRICS+ do SPEC §1. Ainda sem números publicados: a tabela mostra "—".
-export const origin = { code: "BSB", country: "Brasil", x: 110, y: 210 };
+export const origin = { code: "BSB", city: "Brasília", country: "Brasil", dot: "B", lon: -47.9, lat: -15.8 };
 export const corridors: Corridor[] = [
-  { code: "JNB", country: "África do Sul", iso2: "ZA", corridor: "Africano", note: "Corredor africano", tone: "Yellow", x: 322, y: 352, source: "worldbank" },
-  { code: "DXB", country: "Emirados Árabes Unidos", iso2: "AE", corridor: "Oriente Médio", note: "Corredor do Oriente Médio", tone: "Saffron", x: 412, y: 192, source: "worldbank" },
-  { code: "DEL", country: "Índia", iso2: "IN", corridor: "Asiático", note: "Corredor asiático · 2028", tone: "Saffron", x: 492, y: 262, source: "newzoo" },
-  { code: "PEK", country: "China", iso2: "CN", corridor: "Asiático", note: "Corredor asiático · 2028", tone: "Red", x: 562, y: 152, source: "newzoo" },
-  { code: "CGK", country: "Indonésia", iso2: "ID", corridor: "Sudeste Asiático", note: "Corredor do Sudeste Asiático", tone: "Green", x: 567, y: 342, source: "newzoo" },
+  {
+    code: "JNB", city: "Joanesburgo", country: "África do Sul", iso2: "ZA", corridor: "Africano", note: "Corredor africano",
+    why: "No bloco desde 2011, porta de entrada para o mercado africano e parceira do Brasil na cooperação Sul-Sul.",
+    status: "prioritario", tone: "Yellow", dot: "Z", lon: 28.0, lat: -26.2, source: "worldbank",
+  },
+  {
+    code: "DXB", city: "Dubai", country: "Emirados Árabes Unidos", iso2: "AE", corridor: "Oriente Médio", note: "Corredor do Oriente Médio",
+    why: "Polo regional de investimento e de eventos de games, com potencial para financiamento e coprodução.",
+    status: "prioritario", tone: "Saffron", dot: "E", lon: 55.3, lat: 25.2, source: "worldbank",
+  },
+  {
+    code: "DEL", city: "Nova Délhi", country: "Índia", iso2: "IN", corridor: "Asiático", note: "Corredor asiático · 2028",
+    why: "Um dos maiores mercados emergentes, puxado pelo mobile. Exige mais preparo regulatório e comercial.",
+    status: "missao_2028", tone: "Saffron", dot: "I", lon: 77.2, lat: 28.6, source: "newzoo",
+  },
+  {
+    code: "PEK", city: "Pequim", country: "China", iso2: "CN", corridor: "Asiático", note: "Corredor asiático · 2028",
+    why: "Cadeia completa de desenvolvimento, publicação e distribuição. Publicar exige licença prévia.",
+    status: "missao_2028", tone: "Red", dot: "C", lon: 116.4, lat: 39.9, source: "newzoo",
+  },
+  {
+    code: "CGK", city: "Jacarta", country: "Indonésia", iso2: "ID", corridor: "Sudeste Asiático", note: "Corredor do Sudeste Asiático",
+    why: "Mais de 150 milhões de jogadores, a maioria no mobile. Mercado grande e indústria pequena, como o Brasil.",
+    status: "prioritario", tone: "Green", dot: "D", lon: 106.8, lat: -6.2, source: "newzoo",
+  },
 ];
+/** A Rússia aparece no mapa só como contexto: pesquisa, sem rotas operacionais (sanções). Fora dos filtros. */
+export const researchOnly: Corridor = {
+  code: "SVO", city: "Moscou", country: "Rússia", iso2: "RU", corridor: "—", note: "Só pesquisa, sem rotas operacionais",
+  why: "Entra só como objeto de pesquisa: as sanções limitam meios de pagamento e plataformas.",
+  status: "pesquisa", tone: "Muted", dot: "R", lon: 37.6, lat: 55.75, source: "inbegg",
+};
 
 export type Group = "brics" | "sul" | "norte";
 export const groups: { id: Group; label: string }[] = [
