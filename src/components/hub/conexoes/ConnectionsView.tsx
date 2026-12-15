@@ -140,7 +140,7 @@ export function ConnectionsView() {
                         Conectado <span className="sr-only">com {p.name}. Remover conexão</span>
                       </button>
                     ) : (
-                      <button type="button" className="btn btn--primary" onClick={() => run({ modal: "conectar", params: { id: p.id } })} aria-haspopup="dialog">
+                      <button type="button" data-member="" className="btn btn--primary" onClick={() => run({ modal: "conectar", params: { id: p.id } })} aria-haspopup="dialog">
                         Conectar <span className="btn__arrow" aria-hidden="true">↗</span>
                         <span className="sr-only"> com {p.name}</span>
                       </button>
@@ -197,7 +197,7 @@ export function ConnectionsView() {
                       <span className="mono cx-m__fmt">{m.format}</span>
                     </span>
                     {m.status === "responder" ? (
-                      <button type="button" className="mono cx-m__st cx-m__st--responder" onClick={() => run({ modal: "responder", params: { id: m.id } })} aria-haspopup="dialog">
+                      <button type="button" data-member="" className="mono cx-m__st cx-m__st--responder" onClick={() => run({ modal: "responder", params: { id: m.id } })} aria-haspopup="dialog">
                         Responder <span aria-hidden="true">↗</span>
                         <span className="sr-only"> à proposta de {p.name}</span>
                       </button>
@@ -213,7 +213,7 @@ export function ConnectionsView() {
           )}
           <p className="cx-meet__note">Online ou presencial: quem convida sugere e a outra parte aceita ou propõe outro formato.</p>
           <IllustrativeBadge />
-          <button type="button" className="btn btn--primary cx-meet__cta" onClick={() => run({ modal: "reuniao", params: { id: "savana" } })} aria-haspopup="dialog">
+          <button type="button" data-member="" className="btn btn--primary cx-meet__cta" onClick={() => run({ modal: "reuniao", params: { id: "savana" } })} aria-haspopup="dialog">
             Solicitar reunião <span className="btn__arrow" aria-hidden="true">↗</span>
           </button>
         </aside>
@@ -316,14 +316,14 @@ function ProfileBody() {
         ))}
       </dl>
       <div className="pdlg__actions">
-        <button type="button" className="btn btn--primary" onClick={() => run({ modal: "conectar", params: { id: p.id } })}>
+        <button type="button" data-member="" className="btn btn--primary" onClick={() => run({ modal: "conectar", params: { id: p.id } })}>
           Conectar <span className="btn__arrow" aria-hidden="true">↗</span>
         </button>
-        <button type="button" className="btn btn--outline" onClick={() => run({ modal: "reuniao", params: { id: p.id } })}>
+        <button type="button" data-member="" className="btn btn--outline" onClick={() => run({ modal: "reuniao", params: { id: p.id } })}>
           Pedir reunião
         </button>
       </div>
-      <button type="button" className="link-mono cx-report" onClick={() => run({ modal: "denunciar", params: { id: p.id } })}>
+      <button type="button" data-member="" className="link-mono cx-report" onClick={() => run({ modal: "denunciar", params: { id: p.id } })}>
         Denunciar perfil
       </button>
       <IllustrativeBadge />

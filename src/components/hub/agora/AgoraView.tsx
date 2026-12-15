@@ -95,7 +95,7 @@ export function AgoraView() {
                   ))}
                 </ul>
                 <p className="mono ag-live__meta">{liveRoom.meta}</p>
-                <button type="button" className="btn ag-live__cta" onClick={() => run({ modal: "sala", params: { id: liveRoom.id } })} aria-haspopup="dialog">
+                <button type="button" data-member="" className="btn ag-live__cta" onClick={() => run({ modal: "sala", params: { id: liveRoom.id } })} aria-haspopup="dialog">
                   Entrar na sala <span className="btn__arrow" aria-hidden="true">↗</span>
                 </button>
               </div>
@@ -123,6 +123,7 @@ export function AgoraView() {
                       </span>
                       <button
                         type="button"
+                        data-member=""
                         className="btn btn--outline ag-remind"
                         aria-pressed={on}
                         onClick={() =>
@@ -148,7 +149,7 @@ export function AgoraView() {
               <h2 id="deb-title" className="mono panel__title">
                 Debates abertos
               </h2>
-              <button type="button" className="link-mono panel__action" onClick={newDebate} aria-haspopup="dialog">
+              <button type="button" data-member="" data-researcher="" className="link-mono panel__action" onClick={newDebate} aria-haspopup="dialog">
                 Abrir debate
               </button>
             </div>
@@ -307,7 +308,7 @@ function DebateBody() {
           <button type="submit" className="btn btn--primary">
             Responder
           </button>
-          <button type="button" className="btn btn--outline" onClick={() => run({ modal: "denunciar", params: { id: d.id } })}>
+          <button type="button" data-member="" className="btn btn--outline" onClick={() => run({ modal: "denunciar", params: { id: d.id } })}>
             Denunciar
           </button>
         </div>

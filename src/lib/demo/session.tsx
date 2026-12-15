@@ -77,6 +77,11 @@ export function DemoSessionProvider({ children }: { children: React.ReactNode })
     setReady(true);
   }, []);
 
+  // o papel simulado fica no <html> para o CSS marcar o que exige conta (cadeado) ou pesquisador
+  useEffect(() => {
+    if (ready) document.documentElement.dataset.demoRole = role;
+  }, [role, ready]);
+
   const setRole = useCallback((r: Role) => {
     setRoleState(r);
     try {

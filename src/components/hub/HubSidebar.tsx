@@ -9,20 +9,65 @@ import { MotionToggle } from "@/components/ui/MotionToggle";
 import { hubModules } from "@/content/hub";
 import { roleLabel, useSession, type Role } from "@/lib/demo/session";
 
-/** Seletor do modo demonstração: troca o papel simulado (não é login). */
+/** O que cada papel simulado consegue fazer no Hub (resumo mostrado abaixo do seletor). */
+const CAN: { label: string; min: Role[] }[] = [
+  { label: "Ver dados, radar e publicações", min: ["visitante", "membro", "pesquisador", "editor", "admin"] },
+  { label: "Salvar, inscrever-se e conectar", min: ["membro", "pesquisador", "editor", "admin"] },
+  { label: "Abrir debates na Ágora", min: ["pesquisador", "editor", "admin"] },
+  { label: "Painel de gestão", min: ["editor", "admin"] },
+];
+
+/**
+ * Seletor do modo demonstração: troca o papel simulado (não é login). Mostra o que o papel permite,
+ * anuncia a troca e, para visitante, os botões que pedem conta ganham cadeado.
+ */
 function DemoRole() {
   const { role, setRole } = useSession();
+  const [msg, setMsg] = useState("");
   return (
-    <label className="demo-role">
-      <span className="mono demo-role__label">Demonstração · ver como</span>
-      <select className="mono demo-role__select" value={role} onChange={(e) => setRole(e.target.value as Role)}>
-        {(Object.keys(roleLabel) as Role[]).map((r) => (
-          <option key={r} value={r}>
-            {roleLabel[r]}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="demo-role">
+      <label className="demo-role__field">
+        <span className="mono demo-role__label">Demonstração · ver como</span>
+        <select
+          className="mono demo-role__select"
+          value={role}
+          aria-describedby="demo-role-can"
+          onChange={(e) => {
+            const r = e.target.value as Role;
+            setRole(r);
+            setMsg(`Agora você vê o Hub como ${roleLabel[r].toLowerCase()}.`);
+          }}
+        >
+          {(Object.keys(roleLabel) as Role[]).map((r) => (
+            <option key={r} value={r}>
+              {roleLabel[r]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <ul id="demo-role-can" className="demo-role__can" aria-label={`O que ${roleLabel[role].toLowerCase()} pode fazer`}>
+        {CAN.map((c) => {
+          const ok = c.min.includes(role);
+          return (
+            <li key={c.label} data-ok={ok}>
+              <span aria-hidden="true">{ok ? "✓" : "×"}</span>
+              <span>
+                {c.label}
+                <span className="sr-only">{ok ? ": pode" : ": não pode"}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {(role === "editor" || role === "admin") && (
+        <Link href="/admin" className="mono demo-role__admin">
+          Abrir painel de gestão <span aria-hidden="true">↗</span>
+        </Link>
+      )}
+      <p className="sr-only" role="status">
+        {msg}
+      </p>
+    </div>
   );
 }
 

@@ -78,6 +78,7 @@ function NormBody() {
         )}
         <button
           type="button"
+          data-member=""
           className="btn btn--outline"
           onClick={() => run(() => toast({ kind: "success", title: "Norma seguida", text: `Você recebe avisos sobre ${n.title}. Demonstração: nada foi gravado.` }))}
         >
