@@ -81,7 +81,7 @@ export function RadarView() {
             Alertas
           </h2>
           <p className="radar-alerts__text">Receba um aviso quando uma regra mudar nos mercados que você acompanha.</p>
-          <button type="button" className="btn radar-alerts__btn" onClick={() => run({ modal: "alertas" })} aria-haspopup="dialog">
+          <button type="button" data-member="" className="btn radar-alerts__btn" onClick={() => run({ modal: "alertas" })} aria-haspopup="dialog">
             Ativar alertas <span className="btn__arrow" aria-hidden="true">↗</span>
           </button>
         </section>

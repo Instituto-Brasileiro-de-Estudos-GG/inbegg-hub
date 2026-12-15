@@ -166,7 +166,7 @@ export function EventsView() {
                   <p className="ev-feature__lead">{featured.lead}</p>
                   <p className="mono ev-feature__where">{featured.where}</p>
                   <div className="ev-feature__actions">
-                    <button type="button" className="btn ev-feature__cta" onClick={() => run({ modal: "inscricao", params: { id: featured.id } })} aria-haspopup="dialog">
+                    <button type="button" data-member="" className="btn ev-feature__cta" onClick={() => run({ modal: "inscricao", params: { id: featured.id } })} aria-haspopup="dialog">
                       Inscrever-se <span className="btn__arrow" aria-hidden="true">↗</span>
                     </button>
                     <a className="btn ev-feature__ghost" href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer">
@@ -195,7 +195,7 @@ export function EventsView() {
                       <span className="ev-item__title">{e.title}</span>
                       <span className="mono ev-item__where">{e.where}</span>
                     </span>
-                    <button type="button" className="ev-item__go" onClick={() => run({ modal: "inscricao", params: { id: e.id } })} aria-haspopup="dialog">
+                    <button type="button" data-member="" className="ev-item__go" onClick={() => run({ modal: "inscricao", params: { id: e.id } })} aria-haspopup="dialog">
                       <span aria-hidden="true">↗</span>
                       <span className="sr-only">Inscrever-se em {e.title}</span>
                     </button>

@@ -218,7 +218,7 @@ export function CalculatorView() {
               <br />
               Entre na Cooperativa de Dados e receba benchmarks do setor.
             </p>
-            <button type="button" className="btn btn--primary" onClick={() => run({ modal: "cooperativa" })} aria-haspopup="dialog">
+            <button type="button" data-member="" className="btn btn--primary" onClick={() => run({ modal: "cooperativa" })} aria-haspopup="dialog">
               Entrar <span className="btn__arrow" aria-hidden="true">↗</span>
             </button>
           </div>

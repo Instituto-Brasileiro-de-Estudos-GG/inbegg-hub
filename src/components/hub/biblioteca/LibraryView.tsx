@@ -152,7 +152,7 @@ export function LibraryView() {
                 <span>3</span> Crédito público no portal
               </li>
             </ol>
-            <button type="button" className="btn btn--outline lib-contrib__btn" onClick={() => run({ modal: "sugerir" })} aria-haspopup="dialog">
+            <button type="button" data-member="" className="btn btn--outline lib-contrib__btn" onClick={() => run({ modal: "sugerir" })} aria-haspopup="dialog">
               Indicar material <span className="btn__arrow" aria-hidden="true">↗</span>
             </button>
           </section>
