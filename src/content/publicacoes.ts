@@ -190,7 +190,7 @@ export const publicacoes: Publication[] = [
     type: "analise",
     title: "BRICS e a geopolítica das plataformas",
     lead: "Por que lojas, engines e meios de pagamento viraram tema de política externa para os países do bloco.",
-    author: "Gustavo Tribiani",
+    author: "Pesquisador(a) associado(a)",
     status: "Análise · BRICS+",
     year: 2026,
     countries: ["BR", "CN", "IN", "ZA", "AE", "ID"],
