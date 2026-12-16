@@ -69,7 +69,7 @@ export type Kpi = {
 export const kpis: Kpi[] = [
   { id: "mercado", label: "Mercado global · 2026", value: "US$ 213,9 bi", sub: "6,1% a/a", trend: "up", source: "newzoo", illustrative: false },
   { id: "china-eua", label: "China + EUA", value: "52%", sub: "dos gastos globais", source: "newzoo", illustrative: false },
-  { id: "estudios", label: "Estúdios BR", value: "~1.680", sub: "61% vs 2024", trend: "up", source: "abragames", illustrative: false },
+  { id: "estudios", label: "Estúdios BR", value: "~1.680", sub: "nova metodologia", trend: "up", source: "abragames", illustrative: false },
   { id: "azul", label: "Receita externa no azul", value: "25% vs 7%", sub: "exterior vs só Brasil", source: "abragames", illustrative: false },
 ];
 

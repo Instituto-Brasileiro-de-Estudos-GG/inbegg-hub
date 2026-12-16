@@ -123,7 +123,7 @@ export function Publications() {
                 <div className="pub__body">
                   <p className="pub__meta mono">
                     <span className="tone-accent">{it.type}</span>
-                    {"dateTime" in it && it.dateTime ? <time dateTime={it.dateTime}>{it.meta}</time> : <span>{it.meta}</span>}
+                    <span className="pub__example">{it.meta}</span>
                   </p>
                   <h3 className="pub__title">
                     <Link href={`/publicacoes/${it.slug}`} className="pub__link">

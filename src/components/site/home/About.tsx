@@ -57,10 +57,16 @@ export function About() {
           </ul>
           <ul className="about__links about__reveal">
             {about.links.map((l) => (
-              <li key={l}>
-                <Link className="link-mono" href="/instituto#transparencia">
-                  {l} <span aria-hidden="true">↗</span>
-                </Link>
+              <li key={l.label}>
+                {l.href ? (
+                  <Link className="link-mono" href={l.href}>
+                    {l.label} <span aria-hidden="true">↗</span>
+                  </Link>
+                ) : (
+                  <span className="link-mono about__soon">
+                    {l.label} <span className="about__soon-tag">em {l.soon}</span>
+                  </span>
+                )}
               </li>
             ))}
           </ul>
