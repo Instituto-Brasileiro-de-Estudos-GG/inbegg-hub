@@ -117,7 +117,7 @@ export const publications = {
     { slug: "politica-industrial-para-games", type: "/Artigo", meta: "Exemplo", title: "Por que o Brasil precisa de uma política industrial para games", author: "Eder Bronson", cover: "bars" },
     { slug: "gargalos-da-dolarizacao", type: "/Whitepaper", meta: "Em breve", title: "Gargalos da dolarização e rotas alternativas de publishing no Sul Global", author: "InBEGG · Pesquisa", cover: "fx" },
     { slug: "eca-digital-loot-boxes", type: "/Radar", meta: "Exemplo", title: "O que muda com a vedação de loot boxes para crianças e adolescentes", author: "Radar Regulatório", cover: "blocked" },
-    { slug: "brics-geopolitica-das-plataformas", type: "/Artigo", meta: "Exemplo", title: "BRICS e a geopolítica das plataformas de distribuição digital", author: "Gustavo Tribiani", cover: "grid" },
+    { slug: "brics-geopolitica-das-plataformas", type: "/Artigo", meta: "Exemplo", title: "BRICS e a geopolítica das plataformas de distribuição digital", author: "Pesquisador(a) associado(a)", cover: "grid" },
   ],
 };
 
