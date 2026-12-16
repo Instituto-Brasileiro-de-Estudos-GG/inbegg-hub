@@ -22,9 +22,9 @@ export function SiteFooter() {
               <h2 className="mono site-footer__col-title">{c.title}</h2>
               <ul>
                 {c.links.map((l) => (
-                  <li key={l}>
-                    <Link href={c.title === "Hub" ? "/hub" : c.title === "Contato" ? "/contato" : "/instituto"} className="site-footer__link">
-                      {l}
+                  <li key={l.label}>
+                    <Link href={l.href} className="site-footer__link">
+                      {l.label}
                     </Link>
                   </li>
                 ))}

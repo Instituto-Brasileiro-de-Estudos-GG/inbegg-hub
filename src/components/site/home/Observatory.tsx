@@ -167,6 +167,7 @@ export function Observatory() {
                 </ul>
               </div>
             </div>
+            <p className="obs__calc-note">{o.calculator.disclaimer}</p>
           </article>
         </div>
       </div>

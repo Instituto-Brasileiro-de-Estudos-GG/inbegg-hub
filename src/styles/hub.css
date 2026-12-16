@@ -802,3 +802,5 @@ button.rm__cell:hover { outline: 2px solid var(--line-strong); }
 .ag-flags li.tone-bg--Green { color: var(--on-highlight); }
 .panel, .radar-matrix, .ptable__scroll, .lib-table-wrap { position: relative; }
 .lib-grid > *, .ev-grid > *, .cx-grid > *, .calc-grid > *, .acc-grid > *, .priv-grid > *, .hobs__grid > * { min-width: 0; }
+
+.calc-out__note { margin: 8px 0 12px; font-size: 12px; line-height: 1.45; color: var(--text-muted); }

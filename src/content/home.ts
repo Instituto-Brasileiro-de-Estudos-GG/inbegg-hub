@@ -22,10 +22,10 @@ export const hero = {
 
 export const ticker = [
   { label: "Mercado global 2026", value: "US$ 213,9 bi", delta: "▲ 6,1%", tone: "up" },
-  { label: "Estúdios BR (2026)", value: "~1.680", delta: "▲ 61%", tone: "up" },
+  { label: "Estúdios BR (2026)", value: "~1.680", delta: "nova metodologia", tone: "highlight" },
   { label: "China + EUA", value: "52% dos gastos", delta: "■", tone: "highlight" },
-  { label: "Indonésia · BRICS", value: "150 mi jogadores", delta: "▲", tone: "up" },
-  { label: "Exterior no positivo", value: "25% vs 7%", delta: "▲", tone: "up" },
+  { label: "Indonésia", value: "150 mi+ jogadores", delta: "▲", tone: "up" },
+  { label: "No azul em 2025", value: "25% exportam · 7% só BR", delta: "▲", tone: "up" },
   { label: "ECA Digital", value: "Loot boxes vedadas", delta: "■", tone: "highlight" },
 ] as const;
 
@@ -78,8 +78,8 @@ export const observatory = {
   kpis: [
     { label: "Mercado global · 2026", value: "US$ 213,9 BI", note: "+6,1% sobre 2025, segundo a Newzoo.", kind: "bars" },
     { label: "Concentração", value: "52%", note: "dos gastos globais com games estão em China e EUA.", kind: "share", tone: "accent" },
-    { label: "Estúdios BR", value: "~1.680", note: "operações de desenvolvimento (Abragames 2026)." },
-    { label: "Receita externa", value: "25% vs 7%", note: "dos estúdios fecharam 2025 no positivo.", tone: "up" },
+    { label: "Estúdios BR", value: "~1.680", note: "operações de desenvolvimento, com coletivos e autônomos (Abragames 2026, nova metodologia)." },
+    { label: "No positivo em 2025", value: "25% vs 7%", note: "dos estúdios com receita do exterior, contra 7% dos que vendem só no Brasil.", tone: "up" },
   ],
   index_: {
     label: "Índice de soberania",
@@ -94,7 +94,8 @@ export const observatory = {
   calculator: {
     label: "Calculadora",
     title: "Quanto fica no Brasil?",
-    badge: "Simulação ilustrativa",
+    badge: "Simulação hipotética",
+    disclaimer: "Percentuais hipotéticos, ainda sem fonte: a metodologia está em construção.",
     revenueLabel: "Faturamento anual",
     revenue: "US$ 100.000",
     // percentuais ilustrativos (protótipo); a metodologia sai com a ferramenta
@@ -113,10 +114,10 @@ export const publications = {
   label: "Publicações recentes",
   all: { label: "Ver todas", href: "/publicacoes" },
   items: [
-    { slug: "politica-industrial-para-games", type: "/Artigo", meta: "22 MAI", dateTime: "2026-05-22", title: "Por que o Brasil precisa de uma política industrial para games", author: "Eder Bronson", cover: "bars" },
+    { slug: "politica-industrial-para-games", type: "/Artigo", meta: "Exemplo", title: "Por que o Brasil precisa de uma política industrial para games", author: "Eder Bronson", cover: "bars" },
     { slug: "gargalos-da-dolarizacao", type: "/Whitepaper", meta: "Em breve", title: "Gargalos da dolarização e rotas alternativas de publishing no Sul Global", author: "InBEGG · Pesquisa", cover: "fx" },
-    { slug: "eca-digital-loot-boxes", type: "/Radar", meta: "ECA Digital", title: "O que muda com a vedação de loot boxes para crianças e adolescentes", author: "Radar Regulatório", cover: "blocked" },
-    { slug: "brics-geopolitica-das-plataformas", type: "/Artigo", meta: "12 MAR", dateTime: "2026-03-12", title: "BRICS e a geopolítica das plataformas de distribuição digital", author: "Gustavo Tribiani", cover: "grid" },
+    { slug: "eca-digital-loot-boxes", type: "/Radar", meta: "Exemplo", title: "O que muda com a vedação de loot boxes para crianças e adolescentes", author: "Radar Regulatório", cover: "blocked" },
+    { slug: "brics-geopolitica-das-plataformas", type: "/Artigo", meta: "Exemplo", title: "BRICS e a geopolítica das plataformas de distribuição digital", author: "Gustavo Tribiani", cover: "grid" },
   ],
 };
 
@@ -144,7 +145,14 @@ export const about = {
     { n: "02", title: "Acesso aberto", text: "Relatórios, Índice e Radar Regulatório com leitura gratuita." },
     { n: "03", title: "Rede", text: "Conselho Consultivo e rede de pesquisadores associados." },
   ],
-  links: ["Manifesto", "Estatuto", "Conselho", "Transparência", "Relatório"],
+  // links sem página pronta aparecem como "em breve", sem link
+  links: [
+    { label: "Manifesto", href: "/?modal=manifesto" },
+    { label: "Conselho", href: "/instituto#governanca" },
+    { label: "Transparência", href: "/instituto#transparencia" },
+    { label: "Estatuto", soon: "2027" },
+    { label: "Relatório", soon: "2027" },
+  ] as { label: string; href?: string; soon?: string }[],
 };
 
 export const hubTeaser = {
@@ -166,9 +174,9 @@ export const footer = {
   index: "/08",
   newsletter: { label: "Sinal multipolar", text: "Análises, publicações e convites para eventos, uma vez por mês." },
   columns: [
-    { title: "Instituto", links: ["Manifesto", "Estatuto", "Conselho", "Transparência", "Relatório institucional", "ESG"] },
-    { title: "Hub", links: ["Observatório", "Conexões", "Ágora", "Biblioteca", "Simpósios"] },
-    { title: "Contato", links: ["Fale conosco", "Imprensa", "LinkedIn", "Instagram", "YouTube"] },
+    { title: "Instituto", links: [{ label: "Manifesto", href: "/?modal=manifesto" }, { label: "Missão", href: "/instituto#missao" }, { label: "Conselho", href: "/instituto#governanca" }, { label: "Transparência", href: "/instituto#transparencia" }] },
+    { title: "Hub", links: [{ label: "Observatório", href: "/hub/observatorio" }, { label: "Conexões", href: "/hub/conexoes" }, { label: "Ágora", href: "/hub/agora" }, { label: "Biblioteca", href: "/hub/biblioteca" }, { label: "Simpósios", href: "/hub/simposios" }] },
+    { title: "Contato", links: [{ label: "Fale conosco", href: "/contato" }, { label: "Imprensa", href: "/contato" }] },
   ],
   corridors: "Corredores  BSB · JNB · DXB · PEK · DEL · CGK",
   legal: [

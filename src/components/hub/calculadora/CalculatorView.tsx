@@ -168,8 +168,9 @@ export function CalculatorView() {
             <h2 id="calc-res" className="mono panel__title">
               Resultado
             </h2>
-            <span className="mono calc-out__ill">Simulação ilustrativa</span>
+            <span className="mono calc-out__ill">Simulação hipotética</span>
           </div>
+          <p className="calc-out__note">Os percentuais de comissão, câmbio, tributos e custos são hipotéticos e ainda não têm fonte: a metodologia está em construção e será publicada com a ferramenta.</p>
           <div aria-live="polite">
             {result && stays ? (
               <>
